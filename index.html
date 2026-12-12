@@ -1,0 +1,3251 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>國小一年級南一版第九單元：讀鐘錶大冒險（教育部標準注音版）</title>
+<style>
+  :root {
+    --primary: #FF8A00;
+    --primary-dark: #E07000;
+    --secondary: #4CAF50;
+    --secondary-dark: #388E3C;
+    --accent: #2196F3;
+    --accent-dark: #1976D2;
+    --purple: #9C27B0;
+    --purple-dark: #7B1FA2;
+    --hour-color: #E53935;
+    --min-color: #1E88E5;
+    --bg: #E8F5E9;
+    --card: #FFFFFF;
+    --text: #263238;
+  }
+
+  * {
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    /* 優先調用台灣教育部標準楷體與國字注音字體（標楷體 / 全字庫正楷體 / 教育部標準楷書） */
+    font-family: "BiauKai", "DFKai-SB", "TW-Kai", "KaiTi", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    background-color: var(--bg);
+    background-image: radial-gradient(#A5D6A7 2px, transparent 2px);
+    background-size: 28px 28px;
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+  }
+
+  /* =====================================================================
+     台灣教育部標準右側直式注音排版規範：
+     1. 國字本體使用標楷體（教育部標準字體筆順筆形風格）。
+     2. 聲調符號（ˊ ˇ ˋ）置於最後一個注音符號的「右上方」（肩標），輕聲（˙）置於最上方正中央。
+     3. 單拼、雙拼、三拼皆在國字右側垂直置中對齊。
+     ===================================================================== */
+  .zy-word {
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    vertical-align: middle;
+    margin: 0 2px;
+  }
+
+  .zy-char {
+    font-family: "BiauKai", "DFKai-SB", "TW-Kai", "KaiTi", "Noto Serif TC", serif;
+    line-height: 1.15;
+    font-weight: 600;
+  }
+
+  .zy-box {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.43em;
+    line-height: 1.05;
+    font-weight: 800;
+    color: #263238;
+    margin-left: 2px;
+    width: 1.55em;
+    flex-shrink: 0;
+    font-family: "BiauKai", "DFKai-SB", "TW-Kai", "Bopomofo", "Microsoft JhengHei", sans-serif;
+  }
+
+  /* 輕聲點「˙」：位於第一個注音符號正上方中央 */
+  .zy-neutral {
+    display: block;
+    width: 1.1em;
+    text-align: center;
+    font-size: 1.05em;
+    line-height: 0.55;
+    margin-bottom: 1px;
+    font-weight: 900;
+  }
+
+  /* 單個注音符號容器 */
+  .zy-sym {
+    display: block;
+    width: 1.1em;
+    text-align: center;
+    line-height: 1.06;
+    position: relative;
+  }
+
+  /* 二聲（ˊ）、三聲（ˇ）、四聲（ˋ）：固定標示在最後一個注音符號的右上方 */
+  .zy-tone {
+    position: absolute;
+    left: 0.96em;
+    top: -0.26em;
+    font-size: 0.95em;
+    line-height: 0.8;
+    font-weight: 900;
+    pointer-events: none;
+  }
+
+  body.hide-bopomofo .zy-box {
+    display: none;
+  }
+
+  .top-nav {
+    width: 100%;
+    max-width: 960px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+  }
+
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #FFFFFF;
+    border: 2px dashed #BDBDBD;
+    padding: 8px 16px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    box-shadow: 0 3px 0 rgba(0,0,0,0.06);
+  }
+
+  .status-pill.connected {
+    border: 2px solid #4CAF50;
+    background: #E8F5E9;
+    color: #2E7D32;
+  }
+
+  .nav-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .nav-btn {
+    background: #FFFFFF;
+    border: 2px solid #E0E0E0;
+    padding: 8px 14px;
+    border-radius: 14px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #E0E0E0;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+  }
+
+  .nav-btn:active {
+    transform: translateY(3px);
+    box-shadow: none;
+  }
+
+  .nav-btn.teacher {
+    background: #F3E5F5;
+    border-color: #CE93D8;
+    color: #6A1B9A;
+    box-shadow: 0 3px 0 #CE93D8;
+  }
+
+  .nav-btn.rank {
+    background: #FFF3E0;
+    border-color: #FFB74D;
+    color: #E65100;
+    box-shadow: 0 3px 0 #FFB74D;
+  }
+
+  .container {
+    width: 94%;
+    max-width: 860px;
+    background: var(--card);
+    border-radius: 28px;
+    padding: 24px;
+    box-shadow: 0 10px 0 rgba(0,0,0,0.08);
+    border: 4px solid #81C784;
+    margin-bottom: 24px;
+  }
+
+  .screen { display: none; }
+  .screen.active { display: block; }
+
+  h1 {
+    text-align: center;
+    color: #2E7D32;
+    font-size: 1.85rem;
+    margin: 4px 0 16px 0;
+    font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+  }
+
+  .section-box {
+    background: #FAFAFA;
+    border: 2px solid #EEEEEE;
+    border-radius: 20px;
+    padding: 16px;
+    margin-bottom: 16px;
+    font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+  }
+
+  .section-title {
+    font-weight: 900;
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+    color: #424242;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .seat-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  @media (max-width: 520px) {
+    .seat-grid { grid-template-columns: repeat(5, 1fr); }
+  }
+
+  .seat-btn {
+    padding: 10px 0;
+    border-radius: 12px;
+    border: 2px solid #E0E0E0;
+    background: #FFFFFF;
+    font-size: 1.1rem;
+    font-weight: 900;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .seat-btn.selected {
+    background: var(--primary);
+    color: #FFFFFF;
+    border-color: var(--primary-dark);
+    box-shadow: 0 4px 0 var(--primary-dark);
+  }
+
+  .seat-btn.done::after {
+    content: "✓";
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    background: #4CAF50;
+    color: white;
+    font-size: 0.7rem;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid white;
+  }
+
+  .input-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .input-group {
+    flex: 1;
+    min-width: 140px;
+  }
+
+  .input-group label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #666;
+    margin-bottom: 4px;
+  }
+
+  .input-group input {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 2px solid #DDD;
+    font-size: 1.05rem;
+    font-weight: 700;
+    font-family: inherit;
+    user-select: text;
+  }
+
+  .mode-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  @media (max-width: 560px) {
+    .mode-grid { grid-template-columns: 1fr; }
+  }
+
+  .mode-pill {
+    padding: 12px 14px;
+    text-align: left;
+    border-radius: 16px;
+    border: 2px solid #E0E0E0;
+    background: #FFF;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .mode-pill.active {
+    background: #E8F5E9;
+    border-color: var(--secondary);
+    color: var(--secondary-dark);
+    box-shadow: 0 3px 0 #A5D6A7;
+  }
+
+  .mode-pill small {
+    font-weight: 600;
+    color: #666;
+    font-size: 0.82rem;
+  }
+
+  .big-start-btn {
+    width: 100%;
+    padding: 18px;
+    border-radius: 20px;
+    border: none;
+    background: var(--primary);
+    color: white;
+    font-size: 1.5rem;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 7px 0 var(--primary-dark);
+    margin-top: 8px;
+    font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+  }
+
+  .big-start-btn:active {
+    transform: translateY(5px);
+    box-shadow: 0 2px 0 var(--primary-dark);
+  }
+
+  /* 遊戲主畫面 */
+  .game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #F1F8E9;
+    padding: 12px 16px;
+    border-radius: 18px;
+    margin-bottom: 14px;
+    font-weight: 900;
+    font-size: 1.05rem;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+  }
+
+  .progress-bar-wrap {
+    width: 100%;
+    height: 14px;
+    background: #EEEEEE;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    width: 5%;
+    background: linear-gradient(90deg, #66BB6A, #FFA726);
+    transition: width 0.3s ease;
+  }
+
+  .question-card {
+    background: #FFFDF7;
+    border: 3px solid #FFE082;
+    border-radius: 24px;
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+
+  .q-top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+  }
+
+  .type-badge {
+    background: #FFF3E0;
+    color: #E65100;
+    border: 2px solid #FFCC80;
+    padding: 4px 12px;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 900;
+  }
+
+  .tts-btn {
+    background: #E3F2FD;
+    color: #1565C0;
+    border: 2px solid #90CAF9;
+    padding: 6px 14px;
+    border-radius: 50px;
+    font-size: 0.95rem;
+    font-weight: 900;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 3px 0 #90CAF9;
+  }
+
+  .tts-btn:active {
+    transform: translateY(2px);
+    box-shadow: none;
+  }
+
+  .prompt-text {
+    font-size: 1.78rem;
+    line-height: 2.35;
+    font-weight: 700;
+    color: #263238;
+    margin: 8px 0 14px 0;
+    text-align: center;
+  }
+
+  @media (max-width: 520px) {
+    .prompt-text { font-size: 1.48rem; line-height: 2.2; }
+  }
+
+  /* 雙色指針圖例 */
+  .legend-bar {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 12px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    flex-wrap: wrap;
+  }
+
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #FFFFFF;
+    padding: 4px 14px;
+    border-radius: 50px;
+    border: 2px solid #EEEEEE;
+    line-height: 2.0;
+  }
+
+  .dot-hour {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--hour-color);
+  }
+
+  .dot-min {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--min-color);
+  }
+
+  /* 互動時鐘區 */
+  .clock-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .clock-svg {
+    width: 270px;
+    height: 270px;
+    touch-action: none;
+    filter: drop-shadow(0 6px 10px rgba(0,0,0,0.12));
+  }
+
+  .clock-svg.interactive {
+    cursor: grab;
+  }
+
+  .clock-svg.interactive:active {
+    cursor: grabbing;
+  }
+
+  .dial-controls {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .dial-btn {
+    background: #E3F2FD;
+    border: 2px solid #64B5F6;
+    color: #0D47A1;
+    padding: 8px 16px;
+    border-radius: 14px;
+    font-size: 1.15rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #64B5F6;
+    line-height: 2.0;
+  }
+
+  .dial-btn:active {
+    transform: translateY(3px);
+    box-shadow: none;
+  }
+
+  /* 選擇題按鈕 */
+  .choices-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 10px;
+  }
+
+  @media (max-width: 500px) {
+    .choices-grid { grid-template-columns: 1fr; }
+  }
+
+  .choice-btn {
+    background: #FFFFFF;
+    border: 3px solid #90CAF9;
+    border-radius: 18px;
+    padding: 14px 12px;
+    font-size: 1.55rem;
+    font-weight: 800;
+    color: #1A237E;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #90CAF9;
+    line-height: 2.15;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .choice-btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 1px 0 #90CAF9;
+  }
+
+  .choice-btn.wrong-shake {
+    background: #FFEBEE;
+    border-color: #EF5350;
+    color: #C62828;
+    box-shadow: 0 4px 0 #EF5350;
+  }
+
+  .choice-btn.correct-pop {
+    background: #E8F5E9;
+    border-color: #4CAF50;
+    color: #1B5E20;
+    box-shadow: 0 4px 0 #4CAF50;
+  }
+
+  /* 時間長短對比卡片 */
+  .compare-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-top: 8px;
+  }
+
+  @media (max-width: 500px) {
+    .compare-cards { grid-template-columns: 1fr; }
+  }
+
+  .event-card-btn {
+    background: #FFFFFF;
+    border: 3px solid #FFCC80;
+    border-radius: 22px;
+    padding: 18px 14px;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #FFCC80;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    transition: transform 0.1s;
+  }
+
+  .event-card-btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 #FFCC80;
+  }
+
+  .event-emoji {
+    font-size: 3.6rem;
+    line-height: 1.1;
+  }
+
+  .event-label {
+    font-size: 1.5rem;
+    font-weight: 800;
+    line-height: 2.15;
+    color: #3E2723;
+  }
+
+  /* 事件先後順序排序區 */
+  .order-slots {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  @media (max-width: 560px) {
+    .order-slots { grid-template-columns: 1fr; }
+  }
+
+  .order-slot {
+    background: #F5FAFF;
+    border: 3px dashed #64B5F6;
+    border-radius: 18px;
+    padding: 12px 10px;
+    min-height: 145px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    cursor: pointer;
+  }
+
+  .order-slot.filled {
+    border-style: solid;
+    background: #E3F2FD;
+    border-color: #1E88E5;
+  }
+
+  .slot-header {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #1565C0;
+    margin-bottom: 6px;
+    line-height: 2.0;
+  }
+
+  .order-pool {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  @media (max-width: 560px) {
+    .order-pool { grid-template-columns: 1fr; }
+  }
+
+  .pool-card {
+    background: #FFFFFF;
+    border: 3px solid #FFB74D;
+    border-radius: 18px;
+    padding: 12px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #FFB74D;
+    text-align: center;
+  }
+
+  .pool-card.used {
+    opacity: 0.32;
+    pointer-events: none;
+    box-shadow: none;
+  }
+
+  .mini-clock-svg {
+    width: 84px;
+    height: 84px;
+  }
+
+  .feedback-toast {
+    text-align: center;
+    font-size: 1.38rem;
+    font-weight: 800;
+    min-height: 44px;
+    margin: 12px 0 4px 0;
+    line-height: 2.05;
+  }
+
+  .confirm-action-btn {
+    width: 100%;
+    padding: 14px;
+    border-radius: 18px;
+    border: none;
+    background: var(--secondary);
+    color: white;
+    font-size: 1.45rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 6px 0 var(--secondary-dark);
+    margin-top: 12px;
+    line-height: 2.0;
+  }
+
+  .confirm-action-btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 var(--secondary-dark);
+  }
+
+  /* 結算與排行榜 */
+  .result-banner {
+    text-align: center;
+    background: linear-gradient(135deg, #E8F5E9, #DCEDC8);
+    padding: 20px;
+    border-radius: 22px;
+    margin-bottom: 18px;
+    font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+  }
+
+  .score-big {
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: #2E7D32;
+    line-height: 1.1;
+  }
+
+  .podium {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 12px;
+    margin: 20px 0;
+    min-height: 150px;
+    font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+  }
+
+  .podium-item {
+    flex: 1;
+    max-width: 150px;
+    text-align: center;
+    border-radius: 18px 18px 10px 10px;
+    padding: 12px 8px;
+    font-weight: 900;
+    box-shadow: 0 4px 0 rgba(0,0,0,0.1);
+  }
+
+  .podium-1 { background: #FFD54F; height: 150px; order: 2; border: 3px solid #FFB300; }
+  .podium-2 { background: #E0E0E0; height: 125px; order: 1; border: 3px solid #BDBDBD; }
+  .podium-3 { background: #FFCCBC; height: 110px; order: 3; border: 3px solid #FF8A65; }
+
+  .rank-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+    font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+  }
+
+  .rank-table th, .rank-table td {
+    padding: 10px 8px;
+    text-align: center;
+    border-bottom: 1px solid #EEEEEE;
+    font-weight: 700;
+  }
+
+  .rank-table th {
+    background: #F1F8E9;
+    color: #33691E;
+  }
+
+  .live-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+    gap: 10px;
+    margin-top: 14px;
+    font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+  }
+
+  .live-card {
+    background: #FFFFFF;
+    border: 2px solid #E0E0E0;
+    border-radius: 14px;
+    padding: 10px;
+    text-align: center;
+  }
+
+  .live-card.playing { border-color: #2196F3; background: #E3F2FD; }
+  .live-card.finished { border-color: #4CAF50; background: #E8F5E9; }
+
+  .wrong-item {
+    background: #FFF8E1;
+    border: 2px solid #FFE082;
+    padding: 10px 14px;
+    border-radius: 14px;
+    margin-bottom: 8px;
+    font-weight: 700;
+    color: #4E342E;
+    text-align: left;
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+    font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+  }
+
+  .modal-backdrop.show { display: flex; }
+
+  .modal-box {
+    background: #FFFFFF;
+    width: 100%;
+    max-width: 600px;
+    max-height: 92vh;
+    overflow-y: auto;
+    border-radius: 24px;
+    padding: 24px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+  }
+
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #F0F0F0;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+  }
+
+  .close-btn {
+    background: #EEEEEE;
+    border: none;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    font-weight: 900;
+    cursor: pointer;
+  }
+
+  .step-card {
+    background: #F8F9FA;
+    border-left: 5px solid var(--purple);
+    padding: 12px 14px;
+    border-radius: 10px;
+    margin-bottom: 14px;
+  }
+
+  .step-card input { user-select: text; }
+
+  .copy-code-btn {
+    background: var(--purple);
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .qr-box {
+    text-align: center;
+    background: #FFFDE7;
+    border: 2px dashed #FBC02D;
+    border-radius: 16px;
+    padding: 16px;
+    margin-top: 14px;
+  }
+</style>
+</head>
+<body>
+
+  <div class="top-nav">
+    <div id="cloudStatusPill" class="status-pill" onclick="openCloudModal()">
+      ⚪ 單機模式 (點此設定雲端)
+    </div>
+    <div class="nav-actions">
+      <button class="nav-btn teacher" onclick="showScreen('teacherScreen')">📺 老師戰況大螢幕</button>
+      <button class="nav-btn rank" onclick="showScreen('rankScreen')">🏆 班級排行榜</button>
+      <button class="nav-btn" onclick="showScreen('homeScreen')">🏠 回首頁</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- 1. 首頁 -->
+    <div id="homeScreen" class="screen active">
+      <h1>🐻 南一版第九單元：讀鐘錶大冒險</h1>
+
+      <div class="section-box">
+        <div class="section-title">
+          <span>1️⃣ 請點選你的座號</span>
+          <span id="selectedSeatLabel" style="color: var(--primary-dark);">尚未選擇</span>
+        </div>
+        <div class="seat-grid" id="seatGrid"></div>
+        <div class="input-row">
+          <div class="input-group">
+            <label>或手動輸入座號 (1~50)</label>
+            <input type="number" id="manualSeatInput" min="1" max="50" placeholder="例如：12" oninput="onManualSeatInput(this.value)">
+          </div>
+          <div class="input-group">
+            <label>姓名 / 暱稱（選填）</label>
+            <input type="text" id="studentNameInput" maxlength="8" placeholder="例如：陳小華">
+          </div>
+        </div>
+      </div>
+
+      <div class="section-box">
+        <div class="section-title">
+          <span>2️⃣ 選擇學習單元關卡（每次 12 題）</span>
+          <div style="display:flex; gap:12px; font-size:0.9rem; flex-wrap:wrap;">
+            <label style="cursor:pointer;"><input type="checkbox" id="bopomofoDefault" checked onchange="toggleBopomofoFromCheckbox(this.checked)"> 顯示注音</label>
+            <label style="cursor:pointer;"><input type="checkbox" id="autoTtsDefault" checked> 自動念題目</label>
+          </div>
+        </div>
+        <div class="mode-grid" id="modePills">
+          <div class="mode-pill active" data-mode="all" onclick="selectMode('all', this)">
+            <span>🌈 全單元綜合大挑戰</span>
+            <small>涵蓋教學目標 1～4 循序闖關</small>
+          </div>
+          <div class="mode-pill" data-mode="order_duration" onclick="selectMode('order_duration', this)">
+            <span>🎯 目標1：先後順序與時間長短</span>
+            <small>生活事件排順序、比較時間長短</small>
+          </div>
+          <div class="mode-pill" data-mode="oclock" onclick="selectMode('oclock', this)">
+            <span>🕒 目標2：認識鐘面與幾點鐘</span>
+            <small>短針看幾點、長針指12、動手撥整點</small>
+          </div>
+          <div class="mode-pill" data-mode="half" onclick="selectMode('half', this)">
+            <span>🕞 目標3：認識與報讀幾點半</span>
+            <small>長針指6、短針在兩數字中間、撥半點</small>
+          </div>
+          <div class="mode-pill" data-mode="schedule" onclick="selectMode('schedule', this)" style="grid-column: 1 / -1;">
+            <span>📅 目標4：事件先後順序及時刻</span>
+            <small>同時報讀生活事件與鐘面時刻並排出先後順序</small>
+          </div>
+        </div>
+      </div>
+
+      <button class="big-start-btn" onclick="startGame()">🚀 開始讀鐘錶闖關！</button>
+    </div>
+
+    <!-- 2. 答題畫面 -->
+    <div id="gameScreen" class="screen">
+      <div class="game-header">
+        <span id="playerBadge">🧑‍🎓 1 號</span>
+        <span id="qCounter">第 1 / 12 題</span>
+        <span id="scoreBadge">⭐ 10 分</span>
+        <span id="timerBadge">⏱️ 00:00</span>
+        <button class="nav-btn" style="padding:4px 10px; font-size:0.85rem;" onclick="toggleBopomofo()">ㄅㄆㄇ 注音</button>
+      </div>
+
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="progressBar"></div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-top-bar">
+          <span class="type-badge" id="qTypeBadge">目標1：時間長短</span>
+          <button class="tts-btn" onclick="speakCurrentQuestion()">🔊 念題目給我聽</button>
+        </div>
+
+        <div class="prompt-text" id="promptText"></div>
+
+        <!-- 動態題型互動舞台 -->
+        <div id="stageArea"></div>
+
+        <div class="feedback-toast" id="feedbackToast"></div>
+      </div>
+    </div>
+
+    <!-- 3. 個人結算畫面 -->
+    <div id="resultScreen" class="screen">
+      <div class="result-banner">
+        <div style="font-size: 1.2rem; font-weight: 900; color: #33691E;" id="resultPlayerInfo">1 號 挑戰完成！</div>
+        <div class="score-big" id="finalScoreText">100 分</div>
+        <div style="font-weight: 700; color: #558B2F; margin-top: 6px;" id="finalTimeText">花費時間：45 秒 ｜ 目前班級第 1 名</div>
+        <div id="syncStatusMsg" style="font-size: 0.9rem; margin-top: 8px; color: #2E7D32; font-weight: 700;"></div>
+      </div>
+
+      <div id="wrongBookSection" class="section-box" style="display:none;">
+        <div class="section-title">📝 小小錯題本（再觀察一次鐘面喔！）</div>
+        <div id="wrongList"></div>
+      </div>
+
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="big-start-btn" style="flex:1; background: var(--accent); box-shadow: 0 6px 0 var(--accent-dark); font-size:1.2rem;" onclick="showScreen('rankScreen')">🏆 查看全班排行榜</button>
+        <button class="big-start-btn" style="flex:1; font-size:1.2rem;" onclick="showScreen('homeScreen')">🔄 換下一位 / 再玩一次</button>
+      </div>
+    </div>
+
+    <!-- 4. 班級排行榜畫面 -->
+    <div id="rankScreen" class="screen">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <h2 style="margin:0; color:#E65100; font-family:'PingFang TC','Microsoft JhengHei',sans-serif;">🏆 班級榮譽排行榜</h2>
+        <div style="display:flex; gap:8px;">
+          <button class="nav-btn" onclick="fetchCloudData(true)">🔄 立即更新</button>
+          <button class="nav-btn" onclick="exportCSV()">📥 匯出成績 (CSV)</button>
+          <button class="nav-btn" id="clearRankBtn" style="color:#D32F2F;" onclick="handleClearRecords()">🗑️ 清空紀錄</button>
+        </div>
+      </div>
+
+      <div class="podium" id="podiumBox"></div>
+
+      <table class="rank-table">
+        <thead>
+          <tr>
+            <th>名次</th>
+            <th>座號</th>
+            <th>姓名</th>
+            <th>最高分</th>
+            <th>時間</th>
+          </tr>
+        </thead>
+        <tbody id="rankTableBody"></tbody>
+      </table>
+    </div>
+
+    <!-- 5. 老師即時戰況大螢幕 -->
+    <div id="teacherScreen" class="screen">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <div>
+          <h2 style="margin:0; color:#6A1B9A; font-family:'PingFang TC','Microsoft JhengHei',sans-serif;">📺 老師即時戰況大螢幕</h2>
+          <div style="font-size:0.9rem; color:#666;" id="teacherSyncHint">每 5 秒自動同步全班載具作答進度</div>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="nav-btn" onclick="openCloudModal()">📲 顯示全班 QR Code</button>
+          <button class="nav-btn" onclick="fetchCloudData(true)">🔄 立即刷新</button>
+        </div>
+      </div>
+
+      <div id="liveStatsSummary" style="margin-top:12px; padding:12px; background:#F3E5F5; border-radius:14px; font-weight:700; color:#4A148C; font-family:'PingFang TC','Microsoft JhengHei',sans-serif;">
+        目前連線人數：0 人 ｜ 已完賽：0 人
+      </div>
+
+      <div class="live-grid" id="liveGrid"></div>
+    </div>
+  </div>
+
+  <!-- 雲端連線設定精靈 Modal -->
+  <div class="modal-backdrop" id="cloudModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 style="margin:0; color: var(--purple-dark);">☁️ 老師雲端連線設定精靈</h3>
+        <button class="close-btn" onclick="closeCloudModal()">✕</button>
+      </div>
+
+      <div class="step-card">
+        <strong>第 1 步：複製 Google 試算表後端程式碼</strong>
+        <div style="font-size:0.9rem; color:#555; margin-top:4px;">
+          開啟新的 Google 試算表 →「擴充功能」→「Apps Script」，全選刪除原本內容並貼上以下程式碼：
+        </div>
+        <button class="copy-code-btn" onclick="copyAppsScript()">📋 一鍵複製後端程式碼</button>
+        <span id="copySuccessTip" style="color:#2E7D32; font-weight:700; margin-left:8px; font-size:0.9rem;"></span>
+      </div>
+
+      <div class="step-card">
+        <strong>第 2 步：部署並貼上 Google Apps Script 網址</strong>
+        <div style="font-size:0.9rem; color:#555; margin:4px 0 8px 0;">
+          在 Apps Script 點擊「部署」→「新增部署作業」→ 類型選「網頁應用程式」，誰可以存取設為「<strong>所有人</strong>」，貼上產生的 <code>/exec</code> 網址：
+        </div>
+        <input type="text" id="apiUrlInput" placeholder="https://script.google.com/macros/s/....../exec" style="width:100%; padding:10px; border-radius:10px; border:2px solid #CE93D8; font-size:0.95rem;">
+        <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
+          <button class="copy-code-btn" style="background: var(--secondary); flex:1; justify-content:center;" onclick="saveCloudUrl()">💾 儲存並測試連線</button>
+          <button class="nav-btn" onclick="disconnectCloud()">中斷連線</button>
+        </div>
+        <div id="connectionTestResult" style="margin-top:8px; font-size:0.9rem; font-weight:700;"></div>
+      </div>
+
+      <div id="qrSection" class="qr-box" style="display:none;">
+        <div style="font-weight:900; color:#F57F17; font-size:1.1rem; margin-bottom:6px;">📲 全班多載具專屬連線 QR Code</div>
+        <div style="font-size:0.85rem; color:#555; margin-bottom:8px; text-align:left;">
+          <strong>遊戲網頁公開網址</strong>（將此 HTML 上傳至 GitHub Pages 後，貼上公開網址即可自動產生 QR Code）：
+        </div>
+        <input type="text" id="publicGameUrlInput" placeholder="例如：https://您的帳號.github.io/clock-game/" oninput="generateShareQR()" style="width:100%; padding:8px 10px; border-radius:8px; border:2px solid #FBC02D; font-size:0.85rem; margin-bottom:10px;">
+        
+        <div id="qrcodeDisplay" style="margin: 8px 0;"></div>
+        
+        <div id="shareUrlBox" style="font-size:0.75rem; color:#555; word-break:break-all; margin-top:8px; background:#FFF; padding:8px; border-radius:8px; border:1px solid #EEE;"></div>
+        <button class="nav-btn" style="margin-top:8px; font-size:0.85rem;" onclick="copyShareUrl()">🔗 複製全班連線網址</button>
+        <div id="localFileWarn" style="display:none; color:#D32F2F; font-size:0.85rem; font-weight:700; margin-top:8px;">
+          ⚠️ 目前開啟的是本機檔案 (file://)！請先將此 HTML 上傳至 GitHub Pages 等公開網站空間，並把公開網址貼入上方欄位喔！
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const APPS_SCRIPT_TEMPLATE = `const SHEET_NAME = "ClockUnit9Rank";
+
+function getOrCreateSheet() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sheet = ss.getSheetByName(SHEET_NAME);
+  if (!sheet) {
+    sheet = ss.insertSheet(SHEET_NAME);
+    sheet.appendRow(["seat", "name", "score", "time", "progress", "status", "updatedAt"]);
+  }
+  return sheet;
+}
+
+function doGet(e) {
+  const sheet = getOrCreateSheet();
+  const action = (e && e.parameter && e.parameter.action) ? e.parameter.action : "";
+  if (action === "clear") {
+    sheet.clear();
+    sheet.appendRow(["seat", "name", "score", "time", "progress", "status", "updatedAt"]);
+    return ContentService.createTextOutput(JSON.stringify({ status: "cleared" }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+  const rows = sheet.getDataRange().getValues();
+  const data = rows.slice(1).map(r => ({
+    seat: String(r[0]),
+    name: String(r[1]),
+    score: Number(r[2]) || 0,
+    time: Number(r[3]) || 0,
+    progress: Number(r[4]) || 0,
+    status: String(r[5] || "playing"),
+    updatedAt: r[6]
+  }));
+  return ContentService.createTextOutput(JSON.stringify(data))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  const lock = LockService.getScriptLock();
+  lock.tryLock(5000);
+  try {
+    const sheet = getOrCreateSheet();
+    let payload = {};
+    if (e.parameter && e.parameter.data) {
+      payload = JSON.parse(e.parameter.data);
+    } else if (e.postData && e.postData.contents) {
+      payload = JSON.parse(e.postData.contents);
+    }
+    const seat = String(payload.seat || "");
+    if (!seat) {
+      return ContentService.createTextOutput(JSON.stringify({ status: "no_seat" }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+    const rows = sheet.getDataRange().getValues();
+    let rowIndex = -1;
+    for (let i = 1; i < rows.length; i++) {
+      if (String(rows[i][0]) === seat) {
+        rowIndex = i + 1;
+        break;
+      }
+    }
+    const now = new Date().toISOString();
+    if (rowIndex > 0) {
+      const oldScore = Number(rows[rowIndex - 1][2]) || 0;
+      const oldTime = Number(rows[rowIndex - 1][3]) || 999999;
+      const oldStatus = rows[rowIndex - 1][5];
+      if (payload.status === "finished" && oldStatus === "finished") {
+        const isBetter = payload.score > oldScore || (payload.score === oldScore && payload.time < oldTime);
+        if (isBetter) {
+          sheet.getRange(rowIndex, 2, 1, 6).setValues([[payload.name, payload.score, payload.time, payload.progress, "finished", now]]);
+        }
+      } else {
+        sheet.getRange(rowIndex, 2, 1, 6).setValues([[payload.name, payload.score, payload.time, payload.progress, payload.status, now]]);
+      }
+    } else {
+      sheet.appendRow([seat, payload.name, payload.score, payload.time, payload.progress, payload.status, now]);
+    }
+    return ContentService.createTextOutput(JSON.stringify({ status: "ok" }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } finally {
+    lock.releaseLock();
+  }
+}`;
+
+  /* =====================================================================
+     台灣教育部《重編國語辭典修訂本》／《國語一字多音審訂表》標準注音字典
+     特別針對多音字（長、覺、著、背、種、還、好、看、中、分、重、教、差、泡、倒、乾、樂、彈、行、更、量、掃、數、盛、發、結...）
+     建立「詞彙語境優先解析引擎」，確保擴充題庫的每個多音字都標示精準讀音！
+     ===================================================================== */
+  const ZHUYIN_DICT = {
+    // 常見單音與基本讀音
+    "下": "ㄒㄧㄚˋ", "面": "ㄇㄧㄢˋ", "哪": "ㄋㄚˇ", "一": "ㄧ", "件": "ㄐㄧㄢˋ",
+    "事": "ㄕˋ", "情": "ㄑㄧㄥˊ", "花": "ㄏㄨㄚ", "的": "˙ㄉㄜ", "時": "ㄕˊ",
+    "間": "ㄐㄧㄢ", "比": "ㄅㄧˇ", "較": "ㄐㄧㄠˋ", "短": "ㄉㄨㄢˇ",
+    "喝": "ㄏㄜ", "口": "ㄎㄡˇ", "水": "ㄕㄨㄟˇ", "吃": "ㄔ", "頓": "ㄉㄨㄣˋ",
+    "午": "ㄨˇ", "餐": "ㄘㄢ", "眨": "ㄓㄚˇ", "眼": "ㄧㄢˇ", "睛": "ㄐㄧㄥ",
+    "上": "ㄕㄤˋ", "節": "ㄐㄧㄝˊ", "數": "ㄕㄨˋ", "學": "ㄒㄩㄝˊ", "課": "ㄎㄜˋ",
+    "穿": "ㄔㄨㄢ", "襪": "ㄨㄚˋ", "子": "˙ㄗ", "睡": "ㄕㄨㄟˋ",
+    "打": "ㄉㄚˇ", "個": "˙ㄍㄜ", "噴": "ㄆㄣ", "嚏": "ㄊㄧˋ",
+    "本": "ㄅㄣˇ", "故": "ㄍㄨˋ", "書": "ㄕㄨ", "請": "ㄑㄧㄥˇ", "依": "ㄧ",
+    "照": "ㄓㄠˋ", "發": "ㄈㄚ", "生": "ㄕㄥ", "先": "ㄒㄧㄢ", "後": "ㄏㄡˋ",
+    "順": "ㄕㄨㄣˋ", "序": "ㄒㄩˋ", "點": "ㄉㄧㄢˇ", "選": "ㄒㄩㄢˇ", "圖": "ㄊㄨˊ",
+    "卡": "ㄎㄚˇ", "排": "ㄆㄞˊ", "刷": "ㄕㄨㄚ", "牙": "ㄧㄚˊ",
+    "洗": "ㄒㄧˇ", "臉": "ㄌㄧㄢˇ", "包": "ㄅㄠ", "去": "ㄑㄩˋ",
+    "放": "ㄈㄤˋ", "回": "ㄏㄨㄟˊ", "家": "ㄐㄧㄚ",
+    "澆": "ㄐㄧㄠ", "開": "ㄎㄞ", "買": "ㄇㄞˇ", "麵": "ㄇㄧㄢˋ", "粉": "ㄈㄣˇ",
+    "烤": "ㄎㄠˇ", "蛋": "ㄉㄢˋ", "糕": "ㄍㄠ", "吹": "ㄔㄨㄟ", "蠟": "ㄌㄚˋ",
+    "燭": "ㄓㄨˊ", "接": "ㄐㄧㄝ", "最": "ㄗㄨㄟˋ",
+    "現": "ㄒㄧㄢˋ", "在": "ㄗㄞˋ", "鐘": "ㄓㄨㄥ", "是": "ㄕˋ", "幾": "ㄐㄧˇ",
+    "半": "ㄅㄢˋ", "針": "ㄓㄣ", "指": "ㄓˇ", "向": "ㄒㄧㄤˋ", "把": "ㄅㄚˇ",
+    "撥": "ㄅㄛ", "到": "ㄉㄠˋ", "小": "ㄒㄧㄠˇ", "熊": "ㄒㄩㄥˊ", "起": "ㄑㄧˇ",
+    "床": "ㄔㄨㄤˊ", "升": "ㄕㄥ", "旗": "ㄑㄧˊ", "體": "ㄊㄧˇ", "育": "ㄩˋ",
+    "社": "ㄕㄜˋ", "團": "ㄊㄨㄢˊ", "活": "ㄏㄨㄛˊ", "動": "ㄉㄨㄥˋ", "晚": "ㄨㄢˇ",
+    "夕": "ㄒㄧˋ", "陽": "ㄧㄤˊ", "山": "ㄕㄢ", "做": "ㄗㄨㄛˋ",
+    "功": "ㄍㄨㄥ", "早": "ㄗㄠˇ", "並": "ㄅㄧㄥˋ", "出": "ㄔㄨ",
+    "確": "ㄑㄩㄝˋ", "定": "ㄉㄧㄥˋ", "送": "ㄙㄨㄥˋ", "紅": "ㄏㄨㄥˊ", "藍": "ㄌㄢˊ",
+    "往": "ㄨㄤˇ", "前": "ㄑㄧㄢˊ", "慢": "ㄇㄢˋ", "走": "ㄗㄡˇ", "過": "ㄍㄨㄛˋ",
+    "沒": "ㄇㄟˊ", "有": "ㄧㄡˇ", "第": "ㄉㄧˋ", "步": "ㄅㄨˋ",
+    "讀": "ㄉㄨˊ", "刻": "ㄎㄜˋ", "你": "ㄋㄧˇ", "這": "ㄓㄜˋ", "就": "ㄐㄧㄡˋ",
+    "樣": "ㄧㄤˋ", "喔": "ㄛ", "太": "ㄊㄞˋ", "棒": "ㄅㄤˋ", "了": "˙ㄌㄜ",
+    "完": "ㄨㄢˊ", "全": "ㄑㄩㄢˊ", "正": "ㄓㄥˋ", "格": "ㄍㄜˊ", "都": "ㄉㄡ",
+    "進": "ㄐㄧㄣˋ", "對": "ㄉㄨㄟˋ", "應": "ㄧㄥ", "該": "ㄍㄞ", "每": "ㄇㄟˇ",
+    "物": "ㄨˋ", "品": "ㄆㄧㄣˇ", "大": "ㄉㄚˋ", "朵": "ㄉㄨㄛˇ",
+    "和": "ㄏㄢˋ", "雞": "ㄐㄧ", "之": "ㄓ",
+
+    // 新增擴充題庫常用國字標準讀音
+    "拍": "ㄆㄞ", "手": "ㄕㄡˇ", "看": "ㄎㄢˋ", "場": "ㄔㄤˇ", "電": "ㄉㄧㄢˋ",
+    "影": "ㄧㄥˇ", "跳": "ㄊㄧㄠˋ", "下": "ㄒㄧㄚˋ", "坐": "ㄗㄨㄛˋ", "高": "ㄍㄠ",
+    "鐵": "ㄊㄧㄝˇ", "去": "ㄑㄩˋ", "台": "ㄊㄞˊ", "北": "ㄅㄟˇ", "臺": "ㄊㄞˊ",
+    "繫": "ㄐㄧˋ", "鞋": "ㄒㄧㄝˊ", "帶": "ㄉㄞˋ", "爬": "ㄆㄚˊ", "座": "ㄗㄨㄛˋ",
+    "擦": "ㄘㄚ", "嘴": "ㄗㄨㄟˇ", "巴": "ㄅㄚ", "洗": "ㄒㄧˇ", "澡": "ㄗㄠˇ",
+    "寫": "ㄒㄧㄝˇ", "字": "ㄗˋ", "畫": "ㄏㄨㄚˋ", "張": "ㄓㄤ", "水": "ㄕㄨㄟˇ",
+    "彩": "ㄘㄞˇ", "扭": "ㄋㄧㄡˇ", "扣": "ㄎㄡˋ", "遊": "ㄧㄡˊ", "樂": "ㄌㄜˋ",
+    "園": "ㄩㄢˊ", "玩": "ㄨㄢˊ", "天": "ㄊㄧㄢ", "拉": "ㄌㄚ", "鍊": "ㄌㄧㄢˋ",
+    "拼": "ㄆㄧㄣ", "盒": "ㄏㄜˊ", "積": "ㄐㄧ", "木": "ㄇㄨˋ", "關": "ㄍㄨㄢ",
+    "燈": "ㄉㄥ", "跑": "ㄆㄠˇ", "步": "ㄅㄨˋ", "操": "ㄘㄠ", "場": "ㄔㄤˇ",
+    "圈": "ㄑㄩㄢ", "吹": "ㄔㄨㄟ", "氣": "ㄑㄧˋ", "球": "ㄑㄧㄡˊ", "蓋": "ㄍㄞˋ",
+    "棟": "ㄉㄨㄥˋ", "房": "ㄈㄤˊ", "按": "ㄢˋ", "開": "ㄎㄞ", "說": "ㄕㄨㄛ",
+    "句": "ㄐㄩˋ", "話": "ㄏㄨㄚˋ", "折": "ㄓㄜˊ", "紙": "ㄓˇ", "飛": "ㄈㄟ",
+    "機": "ㄐㄧ", "縫": "ㄈㄥˊ", "件": "ㄐㄧㄢˋ", "衣": "ㄧ", "服": "ㄈㄨˊ",
+    "撿": "ㄐㄧㄢˇ", "起": "ㄑㄧˇ", "橡": "ㄒㄧㄤˋ", "皮": "ㄆㄧˊ", "擦": "ㄘㄚ",
+    "整": "ㄓㄥˇ", "理": "ㄌㄧˇ", "室": "ㄕˋ", "削": "ㄒㄧㄠ", "鉛": "ㄑㄧㄢ",
+    "筆": "ㄅㄧˇ", "讀": "ㄉㄨˊ", "完": "ㄨㄢˊ", "整": "ㄓㄥˇ", "套": "ㄊㄠˋ",
+    "百": "ㄅㄞˇ", "科": "ㄎㄜ", "咬": "ㄧㄠˇ", "蘋": "ㄆㄧㄥˊ", "果": "ㄍㄨㄛˇ",
+    "煮": "ㄓㄨˇ", "鍋": "ㄍㄨㄛ", "湯": "ㄊㄤ", "拿": "ㄋㄚˊ", "湯": "ㄊㄤ",
+    "匙": "ㄔˊ", "吃": "ㄔ", "布": "ㄅㄨˋ", "丁": "ㄉㄧㄥ", "剝": "ㄅㄛ",
+    "橘": "ㄐㄩˊ", "切": "ㄑㄧㄝ", "菜": "ㄘㄞˋ", "炒": "ㄔㄠˇ", "裝": "ㄓㄨㄤ",
+    "盤": "ㄆㄢˊ", "擠": "ㄐㄧˇ", "牙": "ㄧㄚˊ", "膏": "ㄍㄠ", "漱": "ㄕㄨˋ",
+    "脫": "ㄊㄨㄛ", "鞋": "ㄒㄧㄝˊ", "換": "ㄏㄨㄢˋ", "拖": "ㄊㄨㄛ", "鞋": "ㄒㄧㄝˊ",
+    "肥": "ㄈㄟˊ", "皂": "ㄗㄠˋ", "搓": "ㄘㄨㄛ", "泡": "ㄆㄠˋ", "沫": "ㄇㄛˋ",
+    "擦": "ㄘㄚ", "乾": "ㄍㄢ", "拆": "ㄔㄞ", "信": "ㄒㄧㄣˋ", "封": "ㄈㄥ",
+    "讀": "ㄉㄨˊ", "卡": "ㄎㄚˇ", "片": "ㄆㄧㄢˋ", "收": "ㄕㄡ", "抽": "ㄔㄡ",
+    "屜": "ㄊㄧˋ", "拿": "ㄋㄚˊ", "碗": "ㄨㄢˇ", "筷": "ㄎㄨㄞˋ", "盛": "ㄔㄥˊ",
+    "飯": "ㄈㄢˋ", "準": "ㄓㄨㄣˇ", "備": "ㄅㄟˋ", "開": "ㄎㄞ", "動": "ㄉㄨㄥˋ",
+    "倒": "ㄉㄠˋ", "進": "ㄐㄧㄣˋ", "杯": "ㄅㄟ", "咕": "ㄍㄨ", "嚕": "ㄌㄨ",
+    "喝": "ㄏㄜ", "光": "ㄍㄨㄤ", "套": "ㄊㄠˋ", "上": "ㄕㄤˋ", "襪": "ㄨㄚˋ",
+    "穿": "ㄔㄨㄢ", "布": "ㄅㄨˋ", "鞋": "ㄒㄧㄝˊ", "繫": "ㄐㄧˋ", "鞋": "ㄒㄧㄝˊ",
+    "帶": "ㄉㄞˋ", "破": "ㄆㄛˋ", "殼": "ㄎㄜˊ", "毛": "ㄇㄠˊ", "蟲": "ㄔㄨㄥˊ",
+    "結": "ㄐㄧㄝˊ", "蛹": "ㄩㄥˇ", "變": "ㄅㄧㄢˋ", "成": "ㄔㄥˊ", "蝴": "ㄏㄨˊ",
+    "蝶": "ㄉㄧㄝˊ", "長": "ㄓㄤˇ", "出": "ㄔㄨ", "小": "ㄒㄧㄠˇ", "蝌": "ㄎㄜ",
+    "蚪": "ㄉㄡˇ", "青": "ㄑㄧㄥ", "蛙": "ㄨㄚ", "母": "ㄇㄨˇ", "雞": "ㄐㄧ",
+    "下": "ㄒㄧㄚˋ", "蛋": "ㄉㄢˋ", "孵": "ㄈㄨ", "小": "ㄒㄧㄠˇ", "雞": "ㄐㄧ",
+    "大": "ㄉㄚˋ", "公": "ㄍㄨㄥ", "雞": "ㄐㄧ", "挖": "ㄨㄚ", "土": "ㄊㄨˇ",
+    "坑": "ㄎㄥ", "埋": "ㄇㄞˊ", "樹": "ㄕㄨˋ", "苗": "ㄇㄧㄠˊ", "高": "ㄍㄠ",
+    "大": "ㄉㄚˋ", "樹": "ㄕㄨˋ", "烏": "ㄨ", "雲": "ㄩㄣˊ", "密": "ㄇㄧˋ",
+    "布": "ㄅㄨˋ", "嘩": "ㄏㄨㄚ", "啦": "ㄌㄚ", "雨": "ㄩˇ", "天": "ㄊㄧㄢ",
+    "空": "ㄎㄨㄥ", "彩": "ㄘㄞˇ", "虹": "ㄏㄨㄥˊ", "太陽": "ㄊㄞˋ", "陽": "ㄧㄤˊ",
+    "公": "ㄍㄨㄥ", "升": "ㄕㄥ", "起": "ㄑㄧˇ", "到": "ㄉㄠˋ", "頭": "ㄊㄡˊ",
+    "頂": "ㄉㄧㄥˇ", "西": "ㄒㄧ", "邊": "ㄅㄧㄢ", "堆": "ㄉㄨㄟ", "雪": "ㄒㄩㄝˇ",
+    "人": "ㄖㄣˊ", "太": "ㄊㄞˋ", "陽": "ㄧㄤˊ", "曬": "ㄕㄞˋ", "融": "ㄖㄨㄥˊ",
+    "化": "ㄏㄨㄚˋ", "攤": "ㄊㄢ", "買": "ㄇㄞˇ", "車": "ㄔㄜ", "票": "ㄆㄧㄠˋ",
+    "排": "ㄆㄞˊ", "隊": "ㄉㄨㄟˋ", "上": "ㄕㄤˋ", "車": "ㄔㄜ", "靠": "ㄎㄠˋ",
+    "窗": "ㄔㄨㄤ", "座": "ㄗㄨㄛˋ", "位": "ㄨㄟˋ", "領": "ㄌㄧㄥˇ", "借": "ㄐㄧㄝˋ",
+    "證": "ㄓㄥˋ", "挑": "ㄊㄧㄠ", "喜": "ㄒㄧˇ", "歡": "ㄏㄨㄢ", "櫃": "ㄍㄨㄟˋ",
+    "檯": "ㄊㄞˊ", "借": "ㄐㄧㄝˋ", "走": "ㄗㄡˇ", "進": "ㄐㄧㄣˋ", "戲": "ㄒㄧˋ",
+    "院": "ㄩㄢˋ", "坐": "ㄗㄨㄛˋ", "爆": "ㄅㄠˋ", "米": "ㄇㄧˇ", "花": "ㄏㄨㄚ",
+    "散": "ㄙㄢˋ", "場": "ㄔㄤˇ", "離": "ㄌㄧˊ", "開": "ㄎㄞ", "掛": "ㄍㄨㄚˋ",
+    "號": "ㄏㄠˋ", "看": "ㄎㄢˋ", "醫": "ㄧ", "生": "ㄕㄥ", "藥": "ㄧㄠˋ",
+    "局": "ㄐㄩˊ", "領": "ㄌㄧㄥˇ", "藥": "ㄧㄠˋ", "洗": "ㄒㄧˇ", "衣": "ㄧ",
+    "服": "ㄈㄨˊ", "曬": "ㄕㄞˋ", "衣": "ㄧ", "服": "ㄈㄨˊ", "摺": "ㄓㄜˊ",
+    "衣": "ㄧ", "服": "ㄈㄨˊ", "和": "ㄏㄨㄛˋ", "麵": "ㄇㄧㄢˋ", "糰": "ㄊㄨㄢˊ",
+    "包": "ㄅㄠ", "水": "ㄕㄨㄟˇ", "餃": "ㄐㄧㄠˇ", "煮": "ㄓㄨˇ", "熟": "ㄕㄡˊ",
+    "國": "ㄍㄨㄛˊ", "語": "ㄩˇ", "音": "ㄧㄣ", "樂": "ㄩㄝˋ", "生": "ㄕㄥ",
+    "活": "ㄏㄨㄛˊ", "美": "ㄇㄟˇ", "勞": "ㄌㄠˊ", "閱": "ㄩㄝˋ", "讀": "ㄉㄨˊ",
+    "故事": "ㄍㄨˋ", "睡": "ㄕㄨㄟˋ", "前": "ㄑㄧㄢˊ", "刷": "ㄕㄨㄚ", "牙": "ㄧㄚˊ",
+    "早": "ㄗㄠˇ", "餐": "ㄘㄢ", "吃": "ㄔ", "點": "ㄉㄧㄢˇ", "心": "ㄒㄧㄣ",
+    "休": "ㄒㄧㄡ", "息": "ㄒㄧˊ", "看": "ㄎㄢˋ", "卡": "ㄎㄚˇ", "通": "ㄊㄨㄥ",
+    "散": "ㄙㄢˋ", "步": "ㄅㄨˋ", "溜": "ㄌㄧㄡ", "滑": "ㄏㄨㄚˊ", "梯": "ㄊㄧ",
+    "騎": "ㄑㄧˊ", "腳": "ㄐㄧㄠˇ", "踏": "ㄊㄚˋ", "車": "ㄔㄜ", "彈": "ㄊㄢˊ",
+    "鋼": "ㄍㄤ", "琴": "ㄑㄧㄣˊ", "練": "ㄌㄧㄢˋ", "跳": "ㄊㄧㄠˋ", "繩": "ㄕㄥˊ",
+    "游泳": "ㄧㄡˊ", "泳": "ㄩㄥˇ", "買": "ㄇㄞˇ", "菜": "ㄘㄞˋ", "午": "ㄨˇ",
+    "睡": "ㄕㄨㄟˋ", "澆": "ㄐㄧㄠ", "花": "ㄏㄨㄚ", "餵": "ㄨㄟˋ", "小": "ㄒㄧㄠˇ",
+    "狗": "ㄍㄡˇ", "聽": "ㄊㄧㄥ", "音": "ㄧㄣ", "樂": "ㄩㄝˋ", "搭": "ㄉㄚ",
+    "公": "ㄍㄨㄥ", "車": "ㄔㄜ", "去": "ㄑㄩˋ", "阿": "ㄚ", "嬤": "ㄇㄚˋ",
+    "動物園": "ㄉㄨㄥˋ", "物": "ㄨˋ", "園": "ㄩㄢˊ", "長": "ㄔㄤˊ", "頸": "ㄐㄧㄥˇ",
+    "鹿": "ㄌㄨˋ", "企": "ㄑㄧˇ", "鵝": "ㄜˊ", "大": "ㄉㄚˋ", "象": "ㄒㄧㄤˋ",
+    "海": "ㄏㄞˇ", "邊": "ㄅㄧㄢ", "堆": "ㄉㄨㄟ", "沙": "ㄕㄚ", "堡": "ㄅㄠˇ",
+    "撿": "ㄐㄧㄢˇ", "貝": "ㄅㄟˋ", "殼": "ㄎㄜˊ", "看": "ㄎㄢˋ", "夕": "ㄒㄧˋ",
+    "陽": "ㄧㄤˊ", "圖": "ㄊㄨˊ", "書館": "ㄕㄨ", "館": "ㄍㄨㄢˇ", "還": "ㄏㄨㄢˊ",
+    "書": "ㄕㄨ", "借": "ㄐㄧㄝˋ", "新": "ㄒㄧㄣ", "書": "ㄕㄨ", "醫": "ㄧ",
+    "院": "ㄩㄢˋ", "量": "ㄌㄧㄤˊ", "體": "ㄊㄧˇ", "溫": "ㄨㄣ", "超": "ㄔㄠ",
+    "市": "ㄕˋ", "推": "ㄊㄨㄟ", "推": "ㄊㄨㄟ", "車": "ㄔㄜ", "結": "ㄐㄧㄝˊ",
+    "帳": "ㄓㄤˋ", "提": "ㄊㄧˊ", "購物": "ㄍㄡˋ", "袋": "ㄉㄞˋ", "露": "ㄌㄨˋ",
+    "營": "ㄧㄥˊ", "搭": "ㄉㄚ", "帳": "ㄓㄤˋ", "篷": "ㄆㄥˊ", "烤": "ㄎㄠˇ",
+    "肉": "ㄖㄡˋ", "看": "ㄎㄢˋ", "星": "ㄒㄧㄥ", "星": "ㄒㄧㄥ", "運動": "ㄩㄣˋ",
+    "會": "ㄏㄨㄟˋ", "進": "ㄐㄧㄣˋ", "場": "ㄔㄤˇ", "大": "ㄉㄚˋ", "隊": "ㄉㄨㄟˋ",
+    "接": "ㄐㄧㄝ", "力": "ㄌㄧˋ", "頒": "ㄅㄢ", "獎": "ㄐㄧㄤˇ", "典": "ㄉㄧㄢˇ",
+    "禮": "ㄌㄧˇ", "園": "ㄩㄢˊ", "遊": "ㄧㄡˊ", "會": "ㄏㄨㄟˋ", "逛": "ㄍㄨㄤˋ",
+    "攤": "ㄊㄢ", "位": "ㄨㄟˋ", "抽": "ㄔㄡ", "獎": "ㄐㄧㄤˇ", "打": "ㄉㄚˇ",
+    "掃": "ㄙㄠˇ", "掃": "ㄙㄠˇ", "地": "ㄉㄧˋ", "擦": "ㄘㄚ", "桌": "ㄓㄨㄛ",
+    "倒": "ㄉㄠˋ", "垃": "ㄌㄚ", "圾": "ㄙㄜˋ", "野": "ㄧㄝˇ", "餐": "ㄘㄢ",
+    "鋪": "ㄆㄨ", "野": "ㄧㄝˇ", "餐": "ㄘㄢ", "墊": "ㄉㄧㄢˋ", "放": "ㄈㄤˋ",
+    "風": "ㄈㄥ", "箏": "ㄓㄥ", "博物館": "ㄅㄛˊ", "物": "ㄨˋ", "館": "ㄍㄨㄢˇ",
+    "恐": "ㄎㄨㄥˇ", "龍": "ㄌㄨㄥˊ", "骨": "ㄍㄨˇ", "骼": "ㄍㄜˊ", "紀": "ㄐㄧˋ",
+    "念": "ㄋㄧㄢˋ", "品": "ㄆㄧㄣˇ", "火": "ㄏㄨㄛˇ", "車": "ㄔㄜ", "站": "ㄓㄢˋ",
+    "剪": "ㄐㄧㄢˇ", "票": "ㄆㄧㄠˋ", "搭": "ㄉㄚ", "火": "ㄏㄨㄛˇ", "車": "ㄔㄜ",
+    "吃": "ㄔ", "便": "ㄅㄧㄢˋ", "當": "ㄉㄤ", "美": "ㄇㄟˇ", "術": "ㄕㄨˋ",
+    "館": "ㄍㄨㄢˇ", "畫": "ㄏㄨㄚˋ", "展": "ㄓㄢˇ", "買": "ㄇㄞˇ", "明": "ㄇㄧㄥˊ",
+    "信": "ㄒㄧㄣˋ", "片": "ㄆㄧㄢˋ", "農": "ㄋㄨㄥˊ", "場": "ㄔㄤˇ", "擠": "ㄐㄧˇ",
+    "牛": "ㄋㄧㄡˊ", "奶": "ㄋㄞˇ", "餵": "ㄨㄟˋ", "小": "ㄒㄧㄠˇ", "羊": "ㄧㄤˊ",
+    "草": "ㄘㄠˇ", "莓": "ㄇㄟˊ", "夜市": "ㄧㄝˋ", "市": "ㄕˋ", "套": "ㄊㄠˋ",
+    "圈": "ㄑㄩㄢ", "圈": "ㄑㄩㄢ", "喝": "ㄏㄜ", "木": "ㄇㄨˋ", "瓜": "ㄍㄨㄚ",
+    "奶": "ㄋㄞˇ", "游泳": "ㄧㄡˊ", "池": "ㄔˊ", "暖": "ㄋㄨㄢˇ", "身": "ㄕㄣ",
+    "操": "ㄘㄠ", "游": "ㄧㄡˊ", "泳": "ㄩㄥˇ", "沖": "ㄔㄨㄥ", "澡": "ㄗㄠˇ",
+    "包": "ㄅㄠ", "粽": "ㄗㄨㄥˋ", "洗": "ㄒㄧˇ", "粽": "ㄗㄨㄥˋ", "葉": "ㄧㄝˋ",
+    "包": "ㄅㄠ", "糯": "ㄋㄨㄛˋ", "米": "ㄇㄧˇ", "蒸": "ㄓㄥ", "熟": "ㄕㄡˊ",
+    "湯": "ㄊㄤ", "圓": "ㄩㄢˊ", "搓": "ㄘㄨㄛ", "湯": "ㄊㄤ", "圓": "ㄩㄢˊ",
+    "下": "ㄒㄧㄚˋ", "鍋": "ㄍㄨㄛ", "煮": "ㄓㄨˇ", "吃": "ㄔ", "甜": "ㄊㄧㄢˊ",
+    "湯": "ㄊㄤ", "圓": "ㄩㄢˊ", "畫": "ㄏㄨㄚˋ", "圖": "ㄊㄨˊ", "打": "ㄉㄚˇ",
+    "草": "ㄘㄠˇ", "稿": "ㄍㄠˇ", "塗": "ㄊㄨˊ", "顏": "ㄧㄢˊ", "色": "ㄙㄜˋ",
+    "簽": "ㄑㄧㄢ", "名": "ㄇㄧㄥˊ", "字": "ㄗˋ", "拼": "ㄆㄧㄣ", "圖": "ㄊㄨˊ",
+    "倒": "ㄉㄠˋ", "出": "ㄔㄨ", "拼": "ㄆㄧㄣ", "圖": "ㄊㄨˊ", "拼": "ㄆㄧㄣ",
+    "好": "ㄏㄠˇ", "邊": "ㄅㄧㄢ", "框": "ㄎㄨㄤ", "完": "ㄨㄢˊ", "成": "ㄔㄥˊ",
+    "圖": "ㄊㄨˊ", "案": "ㄢˋ", "寫": "ㄒㄧㄝˇ", "信": "ㄒㄧㄣˋ", "寫": "ㄒㄧㄝˇ",
+    "信": "ㄒㄧㄣˋ", "紙": "ㄓˇ", "貼": "ㄊㄧㄝ", "郵": "ㄧㄡˊ", "票": "ㄆㄧㄠˋ",
+    "投": "ㄊㄡˊ", "進": "ㄐㄧㄣˋ", "郵": "ㄧㄡˊ", "筒": "ㄊㄨㄥˇ",
+    "問": "ㄨㄣˋ", "題": "ㄊㄧˊ", "目": "ㄇㄨˋ", "要": "ㄧㄠˋ", "答": "ㄉㄚˊ",
+    "案": "ㄢˋ", "格": "ㄍㄜˊ", "填": "ㄊㄧㄢˊ", "哪": "ㄋㄚˇ", "些": "ㄒㄧㄝ",
+    "數字": "ㄕㄨˋ", "字": "ㄗˋ", "從": "ㄘㄨㄥˊ", "幾": "ㄐㄧˇ", "到": "ㄉㄠˋ",
+    "短": "ㄉㄨㄢˇ", "針": "ㄓㄣ", "長": "ㄔㄤˊ", "針": "ㄓㄣ", "指": "ㄓˇ",
+    "向": "ㄒㄧㄤˋ", "中間": "ㄓㄨㄥ", "間": "ㄐㄧㄢ", "剛": "ㄍㄤ", "走": "ㄗㄡˇ",
+    "過": "ㄍㄨㄛˋ", "還": "ㄏㄞˊ", "沒": "ㄇㄟˊ", "到": "ㄉㄠˋ", "鐘": "ㄓㄨㄥ",
+    "面": "ㄇㄧㄢˋ", "共": "ㄍㄨㄥˋ", "有": "ㄧㄡˇ", "個": "˙ㄍㄜ", "大": "ㄉㄚˋ",
+    "格": "ㄍㄜˊ", "小": "ㄒㄧㄠˇ", "格": "ㄍㄜˊ", "又": "ㄧㄡˋ", "叫": "ㄐㄧㄠˋ",
+    "做": "ㄗㄨㄛˋ", "時": "ㄕˊ", "針": "ㄓㄣ", "分": "ㄈㄣ", "針": "ㄓㄣ",
+    "半": "ㄅㄢˋ", "點": "ㄉㄧㄢˇ", "整": "ㄓㄥˇ", "鐘": "ㄓㄨㄥ", "撥": "ㄅㄛ",
+    "轉": "ㄓㄨㄢˇ", "動": "ㄉㄨㄥˋ", "兩": "ㄌㄧㄤˇ", "之間": "ㄓ", "間": "ㄐㄧㄢ",
+    "或": "ㄏㄨㄛˋ", "不": "ㄅㄨˋ", "是": "ㄕˋ", "對": "ㄉㄨㄟˋ", "錯": "ㄘㄨㄛˋ",
+
+    // 多音字預設讀音（詞彙表會依上下文精準覆寫）
+    "長": "ㄔㄤˊ", // 長短、長針 (ㄔㄤˊ) vs. 長大、校長、長出 (ㄓㄤˇ)
+    "覺": "ㄐㄧㄠˋ", // 睡覺 (ㄐㄧㄠˋ) vs. 覺得 (ㄐㄩㄝˊ)
+    "著": "˙ㄓㄜ",  // 接著、看著 (˙ㄓㄜ) vs. 睡著 (ㄓㄠˊ)
+    "背": "ㄅㄟ",   // 背書包 (ㄅㄟ) vs. 背後、背誦 (ㄅㄟˋ)
+    "種": "ㄓㄨㄥˋ", // 種下、種花 (ㄓㄨㄥˋ) vs. 種子 (ㄓㄨㄥˇ)
+    "還": "ㄏㄞˊ",  // 還沒到 (ㄏㄞˊ) vs. 還書 (ㄏㄨㄢˊ)
+    "好": "ㄏㄠˇ",  // 排好、烤好 (ㄏㄠˇ) vs. 好奇 (ㄏㄠˋ)
+    "看": "ㄎㄢˋ",  // 看故事書、看幾點 (ㄎㄢˋ) vs. 看守 (ㄎㄢ)
+    "中": "ㄓㄨㄥ",  // 中間、中午 (ㄓㄨㄥ) vs. 中獎 (ㄓㄨㄥˋ)
+    "分": "ㄈㄣ",   // 分針、幾分 (ㄈㄣ) vs. 水分 (ㄈㄣˋ)
+    "重": "ㄔㄨㄥˊ", // 重新 (ㄔㄨㄥˊ) vs. 重要、重量 (ㄓㄨㄥˋ)
+    "教": "ㄐㄧㄠˋ", // 教室、教育 (ㄐㄧㄠˋ) vs. 教書 (ㄐㄧㄠ)
+    "差": "ㄔㄚ",   // 相差 (ㄔㄚ) vs. 出差 (ㄔㄞ)
+    "樂": "ㄌㄜˋ",  // 遊樂園、快樂 (ㄌㄜˋ) vs. 音樂 (ㄩㄝˋ)
+    "盛": "ㄔㄥˊ", // 盛飯 (ㄔㄥˊ) vs. 盛開、茂盛 (ㄕㄥˋ)
+    "和": "ㄏㄢˋ",  // 買麵粉和雞蛋 (ㄏㄢˋ) vs. 和麵糰 (ㄏㄨㄛˋ)
+    "結": "ㄐㄧㄝˊ", // 結帳、結果 (ㄐㄧㄝˊ) vs. 結蛹、結果實 (ㄐㄧㄝ)
+    "倒": "ㄉㄠˋ",  // 倒水、倒垃圾 (ㄉㄠˋ) vs. 跌倒 (ㄉㄠˇ)
+    "乾": "ㄍㄢ",   // 擦乾、餅乾 (ㄍㄢ) vs. 乾坤 (ㄑㄧㄢˊ)
+    "泡": "ㄆㄠˋ",  // 泡沫、泡澡 (ㄆㄠˋ) vs. 泡茶 (ㄆㄠˋ)
+    "彈": "ㄊㄢˊ",  // 彈鋼琴 (ㄊㄢˊ) vs. 子彈 (ㄉㄢˋ)
+    "量": "ㄌㄧㄤˊ", // 量體溫 (ㄌㄧㄤˊ) vs. 重量 (ㄌㄧㄤˋ)
+    "數": "ㄕㄨˋ",  // 數學、數字 (ㄕㄨˋ) vs. 數一數 (ㄕㄨˇ)
+    "當": "ㄉㄤ",   // 便當 (ㄉㄤ) vs. 上當 (ㄉㄤˋ)
+    "系": "ㄒㄧˋ",  // 關係 (ㄒㄧˋ)
+    "繫": "ㄐㄧˋ",  // 繫鞋帶 (ㄐㄧˋ)
+    "圈": "ㄑㄩㄢ",  // 跑操場十圈、套圈圈 (ㄑㄩㄢ) vs. 羊圈 (ㄐㄩㄢˋ)
+    "殼": "ㄎㄜˊ"   // 破殼、貝殼 (ㄎㄜˊ)
+  };
+
+  /* 多音字詞彙語境對照表（依台灣教育部審訂標準音）：
+     系統會由長到短優先比對詞彙，精準指派每個字的讀音！ */
+  const POLYPHONE_PHRASES = [
+    { word: "種子", pinyins: ["ㄓㄨㄥˇ", "˙ㄗ"] },
+    { word: "種下", pinyins: ["ㄓㄨㄥˋ", "ㄒㄧㄚˋ"] },
+    { word: "種小花", pinyins: ["ㄓㄨㄥˋ", "ㄒㄧㄠˇ", "ㄏㄨㄚ"] },
+    { word: "睡覺", pinyins: ["ㄕㄨㄟˋ", "ㄐㄧㄠˋ"] },
+    { word: "午睡", pinyins: ["ㄨˇ", "ㄕㄨㄟˋ"] },
+    { word: "覺得", pinyins: ["ㄐㄩㄝˊ", "˙ㄉㄜ"] },
+    { word: "接著", pinyins: ["ㄐㄧㄝ", "˙ㄓㄜ"] },
+    { word: "睡著", pinyins: ["ㄕㄨㄟˋ", "ㄓㄠˊ"] },
+    { word: "背書包", pinyins: ["ㄅㄟ", "ㄕㄨ", "ㄅㄠ"] },
+    { word: "背後", pinyins: ["ㄅㄟˋ", "ㄏㄡˋ"] },
+    { word: "長針", pinyins: ["ㄔㄤˊ", "ㄓㄣ"] },
+    { word: "比較長", pinyins: ["ㄅㄧˇ", "ㄐㄧㄠˋ", "ㄔㄤˊ"] },
+    { word: "長頸鹿", pinyins: ["ㄔㄤˊ", "ㄐㄧㄥˇ", "ㄌㄨˋ"] },
+    { word: "長大", pinyins: ["ㄓㄤˇ", "ㄉㄚˋ"] },
+    { word: "長出", pinyins: ["ㄓㄤˇ", "ㄔㄨ"] },
+    { word: "校長", pinyins: ["ㄒㄧㄠˋ", "ㄓㄤˇ"] },
+    { word: "還沒", pinyins: ["ㄏㄞˊ", "ㄇㄟˊ"] },
+    { word: "還書", pinyins: ["ㄏㄨㄢˊ", "ㄕㄨ"] },
+    { word: "還給", pinyins: ["ㄏㄨㄢˊ", "ㄍㄟˇ"] },
+    { word: "音樂", pinyins: ["ㄧㄣ", "ㄩㄝˋ"] },
+    { word: "遊樂園", pinyins: ["ㄧㄡˊ", "ㄌㄜˋ", "ㄩㄢˊ"] },
+    { word: "快樂", pinyins: ["ㄎㄨㄞˋ", "ㄌㄜˋ"] },
+    { word: "盛飯", pinyins: ["ㄔㄥˊ", "ㄈㄢˋ"] },
+    { word: "和麵糰", pinyins: ["ㄏㄨㄛˋ", "ㄇㄧㄢˋ", "ㄊㄨㄢˊ"] },
+    { word: "和雞蛋", pinyins: ["ㄏㄢˋ", "ㄐㄧ", "ㄉㄢˋ"] },
+    { word: "結蛹", pinyins: ["ㄐㄧㄝ", "ㄩㄥˇ"] },
+    { word: "結帳", pinyins: ["ㄐㄧㄝˊ", "ㄓㄤˋ"] },
+    { word: "彈鋼琴", pinyins: ["ㄊㄢˊ", "ㄍㄤ", "ㄑㄧㄣˊ"] },
+    { word: "量體溫", pinyins: ["ㄌㄧㄤˊ", "ㄊㄧˇ", "ㄨㄣ"] },
+    { word: "繫鞋帶", pinyins: ["ㄐㄧˋ", "ㄒㄧㄝˊ", "ㄉㄞˋ"] },
+    { word: "便當", pinyins: ["ㄅㄧㄢˋ", "ㄉㄤ"] },
+    { word: "數字", pinyins: ["ㄕㄨˋ", "ㄗˋ"] },
+    { word: "數學", pinyins: ["ㄕㄨˋ", "ㄒㄩㄝˊ"] },
+    { word: "數一數", pinyins: ["ㄕㄨˇ", "ㄧ", "ㄕㄨˇ"] },
+    // 「一」字變調（依國小課本習慣標示）
+    { word: "一個", pinyins: ["ㄧˊ", "˙ㄍㄜ"] },
+    { word: "一件", pinyins: ["ㄧˊ", "ㄐㄧㄢˋ"] },
+    { word: "一頓", pinyins: ["ㄧˊ", "ㄉㄨㄣˋ"] },
+    { word: "一下", pinyins: ["ㄧˊ", "ㄒㄧㄚˋ"] },
+    { word: "一句", pinyins: ["ㄧˊ", "ㄐㄩˋ"] },
+    { word: "一棟", pinyins: ["ㄧˊ", "ㄉㄨㄥˋ"] },
+    { word: "一套", pinyins: ["ㄧˊ", "ㄊㄠˋ"] },
+    { word: "一節", pinyins: ["ㄧˋ", "ㄐㄧㄝˊ"] },
+    { word: "一口", pinyins: ["ㄧˋ", "ㄎㄡˇ"] },
+    { word: "一本", pinyins: ["ㄧˋ", "ㄅㄣˇ"] },
+    { word: "一場", pinyins: ["ㄧˋ", "ㄔㄤˇ"] },
+    { word: "一張", pinyins: ["ㄧˋ", "ㄓㄤ"] },
+    { word: "一整", pinyins: ["ㄧˋ", "ㄓㄥˇ"] },
+    { word: "一盒", pinyins: ["ㄧˋ", "ㄏㄜˊ"] },
+    { word: "一鍋", pinyins: ["ㄧˋ", "ㄍㄨㄛ"] },
+    { word: "一杯", pinyins: ["ㄧˋ", "ㄅㄟ"] },
+    { word: "一攤", pinyins: ["ㄧˋ", "ㄊㄢ"] },
+    { word: "一座", pinyins: ["ㄧˊ", "ㄗㄨㄛˋ"] },
+    { word: "排好", pinyins: ["ㄆㄞˊ", "ㄏㄠˇ"] },
+    { word: "烤好", pinyins: ["ㄎㄠˇ", "ㄏㄠˇ"] },
+    { word: "撥好", pinyins: ["ㄅㄛ", "ㄏㄠˇ"] },
+    { word: "拼好", pinyins: ["ㄆㄧㄣ", "ㄏㄠˇ"] },
+    { word: "好奇", pinyins: ["ㄏㄠˋ", "ㄑㄧˊ"] },
+    { word: "中間", pinyins: ["ㄓㄨㄥ", "ㄐㄧㄢ"] },
+    { word: "中午", pinyins: ["ㄓㄨㄥ", "ㄨˇ"] }
+  ];
+
+  // 依詞長由長到短排序，確保最長詞彙優先匹配
+  POLYPHONE_PHRASES.sort(function(a, b) { return b.word.length - a.word.length; });
+
+  function buildZhuyinWordHtml(ch, zy) {
+    let isNeutral = false;
+    let tone = '';
+    let phonetics = zy;
+
+    if (phonetics.startsWith('˙')) {
+      isNeutral = true;
+      phonetics = phonetics.slice(1);
+    }
+    const lastCh = phonetics.slice(-1);
+    if (lastCh === 'ˊ' || lastCh === 'ˇ' || lastCh === 'ˋ') {
+      tone = lastCh;
+      phonetics = phonetics.slice(0, -1);
+    }
+
+    const chars = Array.from(phonetics);
+    let innerHtml = '';
+    if (isNeutral) {
+      innerHtml += '<span class="zy-neutral">˙</span>';
+    }
+    chars.forEach(function(sym, idx) {
+      const isLast = (idx === chars.length - 1);
+      innerHtml += '<span class="zy-sym">' + sym + (isLast && tone ? '<span class="zy-tone">' + tone + '</span>' : '') + '</span>';
+    });
+
+    return '<span class="zy-word"><span class="zy-char">' + ch + '</span><span class="zy-box">' + innerHtml + '</span></span>';
+  }
+
+  /* 語境感知斷詞注音轉換器：先比對多音字詞彙，再 fallback 單字標準讀音 */
+  function toRuby(text) {
+    let out = '';
+    let i = 0;
+    while (i < text.length) {
+      let matchedPhrase = null;
+      for (let p = 0; p < POLYPHONE_PHRASES.length; p++) {
+        const phraseObj = POLYPHONE_PHRASES[p];
+        if (text.startsWith(phraseObj.word, i)) {
+          matchedPhrase = phraseObj;
+          break;
+        }
+      }
+
+      if (matchedPhrase) {
+        for (let k = 0; k < matchedPhrase.word.length; k++) {
+          const ch = matchedPhrase.word[k];
+          const zy = matchedPhrase.pinyins[k];
+          out += zy ? buildZhuyinWordHtml(ch, zy) : ch;
+        }
+        i += matchedPhrase.word.length;
+      } else {
+        const ch = text[i];
+        if (ZHUYIN_DICT[ch]) {
+          out += buildZhuyinWordHtml(ch, ZHUYIN_DICT[ch]);
+        } else {
+          out += ch;
+        }
+        i += 1;
+      }
+    }
+    return out;
+  }
+
+  /* 繪製標準雙色指針時鐘 SVG（支援大鐘面互動拖曳與小鐘面縮圖） */
+  function buildClockSvg(hour, half, options) {
+    const opts = options || {};
+    const isInteractive = !!opts.interactive;
+    const isMini = !!opts.mini;
+    const highlightSector = !!opts.highlightSector;
+    const svgClass = isMini ? 'mini-clock-svg' : ('clock-svg' + (isInteractive ? ' interactive' : ''));
+    const svgId = opts.id ? ('id="' + opts.id + '"') : '';
+
+    const hAngle = ((hour % 12) + (half ? 0.5 : 0)) * 30;
+    const mAngle = half ? 180 : 0;
+
+    let ticksHtml = '';
+    for (let i = 0; i < 60; i++) {
+      const ang = i * 6;
+      const isMajor = (i % 5 === 0);
+      const r1 = isMajor ? 84 : 88;
+      const r2 = 93;
+      const rad = (ang - 90) * Math.PI / 180;
+      const x1 = 100 + r1 * Math.cos(rad);
+      const y1 = 100 + r1 * Math.sin(rad);
+      const x2 = 100 + r2 * Math.cos(rad);
+      const y2 = 100 + r2 * Math.sin(rad);
+      ticksHtml += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${isMajor ? '#37474F' : '#B0BEC5'}" stroke-width="${isMajor ? (isMini ? 2.5 : 3) : 1.2}" stroke-linecap="round"/>`;
+    }
+
+    let numsHtml = '';
+    for (let n = 1; n <= 12; n++) {
+      const rad = (n * 30 - 90) * Math.PI / 180;
+      const rNum = isMini ? 65 : 68;
+      const nx = 100 + rNum * Math.cos(rad);
+      const ny = 100 + rNum * Math.sin(rad);
+      const isKeyNum = (n === 12 || n === 6);
+      numsHtml += `<text x="${nx.toFixed(1)}" y="${ny.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="${isMini ? 15 : 17}" font-weight="900" fill="${isKeyNum && !isMini ? '#1565C0' : '#263238'}">${n}</text>`;
+    }
+
+    let sectorHtml = '';
+    if (highlightSector && half) {
+      const startAng = ((hour % 12) * 30 - 90) * Math.PI / 180;
+      const endAng = (((hour % 12) + 1) * 30 - 90) * Math.PI / 180;
+      const x1 = 100 + 82 * Math.cos(startAng);
+      const y1 = 100 + 82 * Math.sin(startAng);
+      const x2 = 100 + 82 * Math.cos(endAng);
+      const y2 = 100 + 82 * Math.sin(endAng);
+      sectorHtml = `<path d="M 100 100 L ${x1.toFixed(1)} ${y1.toFixed(1)} A 82 82 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)} Z" fill="rgba(255, 213, 79, 0.45)" />`;
+    }
+
+    return `
+      <svg ${svgId} class="${svgClass}" viewBox="0 0 200 200">
+        <circle cx="100" cy="100" r="96" fill="#FFFFFF" stroke="#FFB300" stroke-width="${isMini ? 7 : 8}"/>
+        <circle cx="100" cy="100" r="91" fill="#FFFDF7" stroke="#FFE082" stroke-width="2"/>
+        ${sectorHtml}
+        ${ticksHtml}
+        ${numsHtml}
+        <!-- 藍色長針（分針） -->
+        <g transform="rotate(${mAngle} 100 100)">
+          <line x1="100" y1="108" x2="100" y2="26" stroke="#1E88E5" stroke-width="${isMini ? 5 : 6}" stroke-linecap="round"/>
+          <polygon points="100,17 94,30 106,30" fill="#1E88E5"/>
+        </g>
+        <!-- 紅色短針（時針） -->
+        <g transform="rotate(${hAngle} 100 100)">
+          <line x1="100" y1="106" x2="100" y2="48" stroke="#E53935" stroke-width="${isMini ? 7 : 8.5}" stroke-linecap="round"/>
+          <polygon points="100,38 92,53 108,53" fill="#E53935"/>
+        </g>
+        <circle cx="100" cy="100" r="${isMini ? 6 : 7}" fill="#37474F"/>
+        <circle cx="100" cy="100" r="${isMini ? 2.5 : 3}" fill="#FFD54F"/>
+      </svg>
+    `;
+  }
+
+  /* =====================================================================
+     全面擴充題庫（四大教學目標各 30+ 題型變化，合計超過 120 題！）
+     ===================================================================== */
+
+  // 🎯 目標 1-A：時間長短比較題庫（16 組生活情境 × 問長/問短 = 32 題變化）
+  const DURATION_BANK = [
+    { askLong: true,  a: { emoji: '🥤', text: '喝一口水' },       b: { emoji: '🍱', text: '吃一頓午餐' },   ans: 'b' },
+    { askLong: false, a: { emoji: '👀', text: '眨一下眼睛' },     b: { emoji: '📖', text: '上一節數學課' }, ans: 'a' },
+    { askLong: true,  a: { emoji: '🧦', text: '穿襪子' },         b: { emoji: '🛏️', text: '晚上睡覺' },     ans: 'b' },
+    { askLong: false, a: { emoji: '🤧', text: '打一個噴嚏' },     b: { emoji: '📚', text: '看一本故事書' }, ans: 'a' },
+    { askLong: true,  a: { emoji: '👏', text: '拍一下手' },       b: { emoji: '🎬', text: '看一場電影' },   ans: 'b' },
+    { askLong: false, a: { emoji: '🦘', text: '跳一下' },         b: { emoji: '🚄', text: '坐高鐵去台北' }, ans: 'a' },
+    { askLong: true,  a: { emoji: '👟', text: '繫鞋帶' },         b: { emoji: '⛰️', text: '爬一座山' },     ans: 'b' },
+    { askLong: false, a: { emoji: '🧻', text: '擦一下嘴巴' },     b: { emoji: '🛁', text: '洗澡' },         ans: 'a' },
+    { askLong: true,  a: { emoji: '✏️', text: '寫一個字' },       b: { emoji: '🎨', text: '畫一張水彩畫' }, ans: 'b' },
+    { askLong: false, a: { emoji: '🔘', text: '扣一顆扭扣' },     b: { emoji: '🎡', text: '去遊樂園玩一天' }, ans: 'a' },
+    { askLong: true,  a: { emoji: '🧥', text: '拉上拉鍊' },       b: { emoji: '🧩', text: '拼完一盒積木' }, ans: 'b' },
+    { askLong: false, a: { emoji: '💡', text: '關燈' },           b: { emoji: '🏃', text: '跑步繞操場十圈' }, ans: 'a' },
+    { askLong: true,  a: { emoji: '🎈', text: '吹一口氣' },       b: { emoji: '🏗️', text: '蓋一棟房子' },   ans: 'b' },
+    { askLong: false, a: { emoji: '🔘', text: '按一下開關' },     b: { emoji: '🚶', text: '走路回家' },     ans: 'a' },
+    { askLong: true,  a: { emoji: '🗣️', text: '說一句話' },       b: { emoji: '✈️', text: '坐飛機' },       ans: 'b' },
+    { askLong: false, a: { emoji: '🧻', text: '擦一下臉' },       b: { emoji: '👗', text: '縫一件衣服' },   ans: 'a' }
+  ];
+
+  // 🎯 目標 1-B：生活事件先後順序題庫（16 組生活與自然觀察序列）
+  const EVENT_ORDER_BANK = [
+    {
+      title: '小熊早上去上學',
+      events: [
+        { emoji: '🪥', text: '刷牙洗臉' },
+        { emoji: '🎒', text: '背書包去上學' },
+        { emoji: '🏫', text: '放學回家' }
+      ]
+    },
+    {
+      title: '小熊種小花',
+      events: [
+        { emoji: '🌱', text: '種下種子' },
+        { emoji: '🚿', text: '每天澆水' },
+        { emoji: '🌻', text: '開出大花朵' }
+      ]
+    },
+    {
+      title: '做生日蛋糕',
+      events: [
+        { emoji: '🛒', text: '買麵粉和雞蛋' },
+        { emoji: '🎂', text: '烤好蛋糕' },
+        { emoji: '🕯️', text: '吹蠟燭吃蛋糕' }
+      ]
+    },
+    {
+      title: '吃橘子',
+      events: [
+        { emoji: '🍊', text: '拿一顆橘子' },
+        { emoji: '👐', text: '剝開橘子皮' },
+        { emoji: '😋', text: '吃橘子' }
+      ]
+    },
+    {
+      title: '媽媽煮菜',
+      events: [
+        { emoji: '🔪', text: '洗菜切菜' },
+        { emoji: '🍳', text: '開火炒菜' },
+        { emoji: '🍽️', text: '裝盤上桌' }
+      ]
+    },
+    {
+      title: '早上刷牙',
+      events: [
+        { emoji: '🪥', text: '擠牙膏' },
+        { emoji: '😁', text: '刷刷牙齒' },
+        { emoji: '🥤', text: '漱口擦嘴巴' }
+      ]
+    },
+    {
+      title: '回家洗手',
+      events: [
+        { emoji: '👟', text: '脫鞋換拖鞋' },
+        { emoji: '🧼', text: '用肥皂搓泡泡' },
+        { emoji: '🧻', text: '沖水擦乾手' }
+      ]
+    },
+    {
+      title: '收到生日卡片',
+      events: [
+        { emoji: '✉️', text: '拆開信封' },
+        { emoji: '💌', text: '讀卡片' },
+        { emoji: '🗄️', text: '收進抽屜' }
+      ]
+    },
+    {
+      title: '準備吃午飯',
+      events: [
+        { emoji: '🥢', text: '拿碗筷' },
+        { emoji: '🍚', text: '盛飯' },
+        { emoji: '🍱', text: '準備開動' }
+      ]
+    },
+    {
+      title: '倒水喝',
+      events: [
+        { emoji: '🫗', text: '把水倒進杯子' },
+        { emoji: '🥤', text: '咕嚕咕嚕喝水' },
+        { emoji: '✨', text: '把水喝光' }
+      ]
+    },
+    {
+      title: '穿鞋子出門',
+      events: [
+        { emoji: '🧦', text: '套上襪子' },
+        { emoji: '👟', text: '穿布鞋' },
+        { emoji: '🎀', text: '繫鞋帶' }
+      ]
+    },
+    {
+      title: '蝴蝶長大了',
+      events: [
+        { emoji: '🐛', text: '破殼毛毛蟲' },
+        { emoji: '🫛', text: '結蛹' },
+        { emoji: '🦋', text: '變成蝴蝶' }
+      ]
+    },
+    {
+      title: '小蝌蚪找媽媽',
+      events: [
+        { emoji: '🫧', text: '長出小蝌蚪' },
+        { emoji: '🦵', text: '長出腳' },
+        { emoji: '🐸', text: '變成大青蛙' }
+      ]
+    },
+    {
+      title: '小雞長大了',
+      events: [
+        { emoji: '🥚', text: '母雞下蛋' },
+        { emoji: '🐣', text: '孵出小雞' },
+        { emoji: '🐓', text: '長成大公雞' }
+      ]
+    },
+    {
+      title: '種小樹苗',
+      events: [
+        { emoji: '⛏️', text: '挖土坑' },
+        { emoji: '🌿', text: '埋下小樹苗' },
+        { emoji: '🌳', text: '長成高大樹' }
+      ]
+    },
+    {
+      title: '下大雨出彩虹',
+      events: [
+        { emoji: '☁️', text: '烏雲密布' },
+        { emoji: '🌧️', text: '嘩啦下大雨' },
+        { emoji: '🌈', text: '天空出彩虹' }
+      ]
+    }
+  ];
+
+  // 🎯 目標 2 & 目標 3 知識概念觀念題庫（鐘面結構、整點與半點規則，擴充題型多樣性）
+  const CLOCK_CONCEPT_OCLOCK = [
+    {
+      prompt: '鐘面上共有幾個大格（數字 1 到 12）？',
+      choices: ['12 個大格', '6 個大格', '10 個大格', '2 個大格'],
+      ans: '12 個大格',
+      hint: '鐘面上一圈有 1 到 12，總共有 12 個大格喔！'
+    },
+    {
+      prompt: '鐘面上又短又粗的指針叫做什麼？',
+      choices: ['時針（短針）', '分針（長針）', '秒針', '指南針'],
+      ans: '時針（短針）',
+      hint: '又短又粗的紅色指針是「時針（短針）」，用來看出現在是幾點！'
+    },
+    {
+      prompt: '鐘面上比較長的指針叫做什麼？',
+      choices: ['分針（長針）', '時針（短針）', '尺', '鉛筆'],
+      ans: '分針（長針）',
+      hint: '比較長的藍色指針是「分針（長針）」喔！'
+    },
+    {
+      prompt: '整點鐘的時候，藍色長針一定會指向數字幾？',
+      choices: ['數字 12', '數字 6', '數字 3', '數字 9'],
+      ans: '數字 12',
+      hint: '幾點鐘的時候，藍色長針都會指在最上面的「12」喔！'
+    },
+    {
+      prompt: '藍色長針指在 12，紅色短針指在 9，現在是幾點鐘？',
+      choices: ['9點鐘', '12點鐘', '9點半', '8點鐘'],
+      ans: '9點鐘',
+      hint: '長針指 12、短針指 9，就是「9點鐘」！'
+    },
+    {
+      prompt: '短針和長針都指在數字 12 的時候，是幾點鐘？',
+      choices: ['12點鐘', '6點鐘', '1點鐘', '12點半'],
+      ans: '12點鐘',
+      hint: '長針指 12，短針也指 12，就是「12點鐘」！'
+    }
+  ];
+
+  const CLOCK_CONCEPT_HALF = [
+    {
+      prompt: '幾點半的時候，藍色長針一定會指向數字幾？',
+      choices: ['數字 6', '數字 12', '數字 3', '數字 9'],
+      ans: '數字 6',
+      hint: '幾點半的時候，藍色長針都會指在最下面的「6」喔！'
+    },
+    {
+      prompt: '「4點半」的時候，紅色短針會指在哪裡？',
+      choices: ['4 和 5 的中間', '剛好指在 4', '剛好指在 5', '3 和 4 的中間'],
+      ans: '4 和 5 的中間',
+      hint: '4點半時，短針剛走過 4、還沒到 5，所以會在「4 和 5 的中間」！'
+    },
+    {
+      prompt: '藍色長針指在 6，紅色短針在 7 和 8 的中間，現在是幾點半？',
+      choices: ['7點半', '8點半', '7點鐘', '6點半'],
+      ans: '7點半',
+      hint: '短針剛走過 7、還沒到 8，長針指 6，所以是「7點半」喔！'
+    },
+    {
+      prompt: '藍色長針指在 6，紅色短針在 11 和 12 的中間，現在是幾點半？',
+      choices: ['11點半', '12點半', '10點半', '11點鐘'],
+      ans: '11點半',
+      hint: '短針走過 11、還沒到 12，長針指 6，所以是「11點半」喔！'
+    },
+    {
+      prompt: '「12點半」的時候，紅色短針會指在哪裡？',
+      choices: ['12 和 1 的中間', '11 和 12 的中間', '剛好指在 12', '剛好指在 6'],
+      ans: '12 和 1 的中間',
+      hint: '12點半時，短針剛走過 12、還沒到 1，在「12 和 1 的中間」喔！'
+    },
+    {
+      prompt: '短針和長針都指在 6 附近（短針在 6 和 7 中間，長針指 6），是幾點半？',
+      choices: ['6點半', '7點半', '6點鐘', '5點半'],
+      ans: '6點半',
+      hint: '短針走過 6、還沒到 7，長針指 6，就是「6點半」！'
+    }
+  ];
+
+  // 📅 目標 4：事件先後順序及鐘面時刻題庫（擴充至 30 組完整一日生活情境！）
+  const SCHEDULE_BANK = [
+    {
+      title: '小熊的早上生活',
+      items: [
+        { emoji: '⏰', text: '起床刷牙', hour: 7, half: false },
+        { emoji: '🚩', text: '早上升旗', hour: 8, half: false },
+        { emoji: '🍱', text: '吃午餐', hour: 12, half: false }
+      ]
+    },
+    {
+      title: '小熊的下午時光',
+      items: [
+        { emoji: '⚽', text: '上體育課', hour: 1, half: true },
+        { emoji: '🎨', text: '社團活動', hour: 3, half: true },
+        { emoji: '🌇', text: '夕陽下山', hour: 5, half: true }
+      ]
+    },
+    {
+      title: '放學後的時間',
+      items: [
+        { emoji: '🏠', text: '放學回家', hour: 4, half: false },
+        { emoji: '✏️', text: '寫功課', hour: 5, half: true },
+        { emoji: '🍲', text: '吃晚餐', hour: 6, half: true }
+      ]
+    },
+    {
+      title: '假日上午作息',
+      items: [
+        { emoji: '🛏️', text: '早上起床', hour: 7, half: true },
+        { emoji: '🥪', text: '吃早餐', hour: 8, half: true },
+        { emoji: '📖', text: '看故事書', hour: 10, half: false }
+      ]
+    },
+    {
+      title: '上學前的早晨',
+      items: [
+        { emoji: '🪥', text: '刷牙洗臉', hour: 6, half: true },
+        { emoji: '🥛', text: '吃早餐', hour: 7, half: false },
+        { emoji: '🎒', text: '背書包去上學', hour: 7, half: true }
+      ]
+    },
+    {
+      title: '學校上午課程',
+      items: [
+        { emoji: '📖', text: '上國語課', hour: 8, half: true },
+        { emoji: '🔢', text: '上數學課', hour: 9, half: true },
+        { emoji: '🎵', text: '上音樂課', hour: 10, half: true }
+      ]
+    },
+    {
+      title: '中午在學校',
+      items: [
+        { emoji: '🍱', text: '吃午餐', hour: 12, half: false },
+        { emoji: '🪥', text: '飯後刷牙', hour: 12, half: true },
+        { emoji: '😴', text: '午睡休息', hour: 1, half: false }
+      ]
+    },
+    {
+      title: '睡前時光',
+      items: [
+        { emoji: '🛁', text: '洗澡', hour: 7, half: true },
+        { emoji: '📚', text: '讀睡前故事', hour: 8, half: true },
+        { emoji: '🛏️', text: '上床睡覺', hour: 9, half: false }
+      ]
+    },
+    {
+      title: '星期六下午',
+      items: [
+        { emoji: '📺', text: '看卡通', hour: 2, half: false },
+        { emoji: '🍪', text: '吃點心', hour: 3, half: true },
+        { emoji: '🚶', text: '去公園散步', hour: 4, half: true }
+      ]
+    },
+    {
+      title: '公園遊戲時光',
+      items: [
+        { emoji: '🛝', text: '溜滑梯', hour: 3, half: false },
+        { emoji: '🚲', text: '騎腳踏車', hour: 4, half: false },
+        { emoji: '🏠', text: '回家吃晚餐', hour: 5, half: true }
+      ]
+    },
+    {
+      title: '才藝練習日',
+      items: [
+        { emoji: '🎹', text: '彈鋼琴', hour: 2, half: true },
+        { emoji: '🎨', text: '畫圖', hour: 3, half: true },
+        { emoji: '🪢', text: '練跳繩', hour: 5, half: false }
+      ]
+    },
+    {
+      title: '媽媽的上午',
+      items: [
+        { emoji: '🛒', text: '去市場買菜', hour: 9, half: false },
+        { emoji: '🍳', text: '煮午餐', hour: 11, half: false },
+        { emoji: '🍱', text: '吃午餐', hour: 12, half: false }
+      ]
+    },
+    {
+      title: '小狗的一天',
+      items: [
+        { emoji: '🥣', text: '餵小狗吃早餐', hour: 7, half: true },
+        { emoji: '🐕', text: '帶小狗散步', hour: 9, half: false },
+        { emoji: '💤', text: '小狗睡午覺', hour: 11, half: true }
+      ]
+    },
+    {
+      title: '澆花與閱讀',
+      items: [
+        { emoji: '🌻', text: '幫小花澆水', hour: 8, half: false },
+        { emoji: '📖', text: '看故事書', hour: 9, half: true },
+        { emoji: '🎧', text: '聽音樂', hour: 10, half: true }
+      ]
+    },
+    {
+      title: '去阿嬤家玩',
+      items: [
+        { emoji: '🚌', text: '搭公車出發', hour: 8, half: true },
+        { emoji: '👵', text: '到阿嬤家', hour: 9, half: true },
+        { emoji: '🍲', text: '和阿嬤吃午餐', hour: 12, half: false }
+      ]
+    },
+    {
+      title: '動物園之旅',
+      items: [
+        { emoji: '🦒', text: '看長頸鹿', hour: 9, half: true },
+        { emoji: '🐧', text: '看企鵝', hour: 10, half: true },
+        { emoji: '🐘', text: '看大象', hour: 11, half: true }
+      ]
+    },
+    {
+      title: '海邊玩沙',
+      items: [
+        { emoji: '🏰', text: '堆沙堡', hour: 3, half: false },
+        { emoji: '🐚', text: '撿貝殼', hour: 4, half: true },
+        { emoji: '🌅', text: '看夕陽', hour: 5, half: true }
+      ]
+    },
+    {
+      title: '圖書館借書',
+      items: [
+        { emoji: '📚', text: '還書', hour: 2, half: false },
+        { emoji: '📖', text: '看故事書', hour: 3, half: false },
+        { emoji: '🎒', text: '借新書回家', hour: 4, half: false }
+      ]
+    },
+    {
+      title: '看醫生紀錄',
+      items: [
+        { emoji: '🌡️', text: '量體溫', hour: 9, half: false },
+        { emoji: '🩺', text: '看醫生', hour: 9, half: true },
+        { emoji: '💊', text: '領藥回家', hour: 10, half: false }
+      ]
+    },
+    {
+      title: '超市購物',
+      items: [
+        { emoji: '🛒', text: '推推車買東西', hour: 4, half: false },
+        { emoji: '🧾', text: '排隊結帳', hour: 4, half: true },
+        { emoji: '🛍️', text: '提購物袋回家', hour: 5, half: false }
+      ]
+    },
+    {
+      title: '露營活動',
+      items: [
+        { emoji: '⛺', text: '搭帳篷', hour: 3, half: true },
+        { emoji: '🍖', text: '烤肉吃晚餐', hour: 6, half: false },
+        { emoji: '🌟', text: '看星星', hour: 8, half: true }
+      ]
+    },
+    {
+      title: '運動會上午',
+      items: [
+        { emoji: '🎺', text: '運動會進場', hour: 8, half: false },
+        { emoji: '🏃', text: '大隊接力', hour: 10, half: false },
+        { emoji: '🏅', text: '頒獎典禮', hour: 11, half: true }
+      ]
+    },
+    {
+      title: '學校園遊會',
+      items: [
+        { emoji: '🎪', text: '逛攤位', hour: 9, half: false },
+        { emoji: '🎟️', text: '抽獎活動', hour: 10, half: true },
+        { emoji: '🧹', text: '整理打掃', hour: 11, half: true }
+      ]
+    },
+    {
+      title: '假日大掃除',
+      items: [
+        { emoji: '🧹', text: '掃地', hour: 9, half: true },
+        { emoji: '🧽', text: '擦桌子', hour: 10, half: false },
+        { emoji: '🗑️', text: '倒垃圾', hour: 10, half: true }
+      ]
+    },
+    {
+      title: '草地野餐',
+      items: [
+        { emoji: '🧺', text: '鋪野餐墊', hour: 10, half: true },
+        { emoji: '🥪', text: '吃午餐點心', hour: 11, half: true },
+        { emoji: '🪁', text: '放風箏', hour: 1, half: true }
+      ]
+    },
+    {
+      title: '參觀博物館',
+      items: [
+        { emoji: '🦖', text: '看恐龍骨骼', hour: 1, half: true },
+        { emoji: '🎬', text: '看電影', hour: 2, half: true },
+        { emoji: '🎁', text: '買紀念品', hour: 3, half: true }
+      ]
+    },
+    {
+      title: '搭火車旅行',
+      items: [
+        { emoji: '🎫', text: '買車票剪票', hour: 8, half: false },
+        { emoji: '🚂', text: '搭火車', hour: 8, half: true },
+        { emoji: '🍱', text: '吃火車便當', hour: 11, half: true }
+      ]
+    },
+    {
+      title: '美術館看畫展',
+      items: [
+        { emoji: '🖼️', text: '看畫展', hour: 2, half: false },
+        { emoji: '📮', text: '買明信片', hour: 3, half: false },
+        { emoji: '🥤', text: '喝下午茶點心', hour: 3, half: true }
+      ]
+    },
+    {
+      title: '牧場體驗日',
+      items: [
+        { emoji: '🐄', text: '擠牛奶', hour: 9, half: false },
+        { emoji: '🐑', text: '餵小羊', hour: 10, half: false },
+        { emoji: '🍓', text: '採草莓', hour: 11, half: false }
+      ]
+    },
+    {
+      title: '逛夜市時間',
+      items: [
+        { emoji: '🍲', text: '吃晚餐', hour: 6, half: false },
+        { emoji: '⭕', text: '玩套圈圈', hour: 7, half: false },
+        { emoji: '🥤', text: '喝木瓜牛奶', hour: 7, half: true }
+      ]
+    }
+  ];
+
+  function formatTimeText(hour, half) {
+    return hour + '點' + (half ? '半' : '鐘');
+  }
+
+  /* 依教學目標 1~4 動態生成 12 道題目（確保不重複） */
+  function generateClockQuestions(mode) {
+    const list = [];
+    const builders = {
+      duration: function() {
+        const item = DURATION_BANK[Math.floor(Math.random() * DURATION_BANK.length)];
+        const prompt = item.askLong
+          ? '下面哪一件事情花的時間比較「長」？'
+          : '下面哪一件事情花的時間比較「短」？';
+        return {
+          type: 'duration',
+          badge: '🎯 目標1：時間長短比一比',
+          prompt: prompt,
+          data: item
+        };
+      },
+      eventOrder: function() {
+        const item = EVENT_ORDER_BANK[Math.floor(Math.random() * EVENT_ORDER_BANK.length)];
+        return {
+          type: 'eventOrder',
+          badge: '🎯 目標1：事件先後順序',
+          prompt: '請依照事情發生的先後順序，點選圖卡排好！',
+          data: item
+        };
+      },
+      conceptOclock: function() {
+        const item = CLOCK_CONCEPT_OCLOCK[Math.floor(Math.random() * CLOCK_CONCEPT_OCLOCK.length)];
+        return {
+          type: 'conceptChoice',
+          badge: '🕒 目標2：認識鐘面與幾點鐘',
+          prompt: item.prompt,
+          data: item
+        };
+      },
+      readOclock: function() {
+        const h = Math.floor(Math.random() * 12) + 1;
+        return {
+          type: 'readClock',
+          badge: '🕒 目標2：報讀幾點鐘',
+          prompt: '現在鐘面是幾點鐘？',
+          hour: h,
+          half: false
+        };
+      },
+      setOclock: function() {
+        const h = Math.floor(Math.random() * 12) + 1;
+        return {
+          type: 'setClock',
+          badge: '🕒 目標2：動手撥幾點鐘',
+          prompt: '請把時鐘撥到「' + h + '點鐘」！',
+          targetHour: h,
+          targetHalf: false
+        };
+      },
+      conceptHalf: function() {
+        const item = CLOCK_CONCEPT_HALF[Math.floor(Math.random() * CLOCK_CONCEPT_HALF.length)];
+        return {
+          type: 'conceptChoice',
+          badge: '🕞 目標3：認識與報讀幾點半',
+          prompt: item.prompt,
+          data: item
+        };
+      },
+      readHalf: function() {
+        const h = Math.floor(Math.random() * 12) + 1;
+        return {
+          type: 'readClock',
+          badge: '🕞 目標3：報讀幾點半',
+          prompt: '現在鐘面是幾點半？',
+          hour: h,
+          half: true
+        };
+      },
+      setHalf: function() {
+        const h = Math.floor(Math.random() * 12) + 1;
+        return {
+          type: 'setClock',
+          badge: '🕞 目標3：動手撥幾點半',
+          prompt: '請把時鐘撥到「' + h + '點半」！',
+          targetHour: h,
+          targetHalf: true
+        };
+      },
+      schedule: function() {
+        const item = SCHEDULE_BANK[Math.floor(Math.random() * SCHEDULE_BANK.length)];
+        return {
+          type: 'scheduleOrder',
+          badge: '📅 目標4：事件先後順序及時刻',
+          prompt: '請看每個事件上面的時鐘，依照時間先後順序排好！',
+          data: item
+        };
+      }
+    };
+
+    let sequence = [];
+    if (mode === 'order_duration') {
+      sequence = ['duration', 'eventOrder', 'duration', 'eventOrder', 'duration', 'eventOrder', 'duration', 'eventOrder', 'duration', 'eventOrder', 'duration', 'eventOrder'];
+    } else if (mode === 'oclock') {
+      sequence = ['conceptOclock', 'readOclock', 'setOclock', 'readOclock', 'setOclock', 'conceptOclock', 'readOclock', 'setOclock', 'readOclock', 'setOclock', 'readOclock', 'setOclock'];
+    } else if (mode === 'half') {
+      sequence = ['conceptHalf', 'readHalf', 'setHalf', 'readHalf', 'setHalf', 'conceptHalf', 'readHalf', 'setHalf', 'readHalf', 'setHalf', 'readHalf', 'setHalf'];
+    } else if (mode === 'schedule') {
+      sequence = ['schedule', 'schedule', 'schedule', 'schedule', 'schedule', 'schedule', 'schedule', 'schedule', 'schedule', 'schedule', 'schedule', 'schedule'];
+    } else {
+      sequence = [
+        'duration', 'eventOrder', 'duration',
+        'conceptOclock', 'readOclock', 'setOclock',
+        'conceptHalf', 'readHalf', 'setHalf',
+        'schedule', 'schedule', 'schedule'
+      ];
+    }
+
+    const usedSigs = new Set();
+    for (let i = 0; i < sequence.length; i++) {
+      const fn = builders[sequence[i]];
+      let q = fn();
+      let sig = q.type + '_' + (q.hour || q.targetHour || '') + '_' + (q.half || q.targetHalf || '') + '_' + (q.data ? (q.data.title || q.data.prompt || q.data.a.text) : '');
+      let guard = 0;
+      while (usedSigs.has(sig) && guard < 40) {
+        q = fn();
+        sig = q.type + '_' + (q.hour || q.targetHour || '') + '_' + (q.half || q.targetHalf || '') + '_' + (q.data ? (q.data.title || q.data.prompt || q.data.a.text) : '');
+        guard++;
+      }
+      usedSigs.add(sig);
+      list.push(q);
+    }
+    return list;
+  }
+
+  const TOTAL_QUESTIONS = 12;
+  let selectedSeat = "";
+  let gameMode = "all";
+  let autoTts = true;
+  let showBopomofo = true;
+  let questions = [];
+  let currentIdx = 0;
+  let score = 10;
+  let wrongList = [];
+  let startTime = 0;
+  let elapsedSeconds = 0;
+  let timerInterval = null;
+  let isAnsweringLocked = false;
+  let cloudApiUrl = "";
+  let classRecords = [];
+  let pollInterval = null;
+  let clearConfirmState = false;
+  let currentShareUrl = "";
+
+  let dialTotalHalfHours = 24;
+  let currentOrderCards = [];
+  let selectedOrderSlots = [null, null, null];
+
+  function speakText(text) {
+    try {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'zh-TW';
+      utter.rate = 0.88;
+      utter.pitch = 1.05;
+      window.speechSynthesis.speak(utter);
+    } catch (e) {}
+  }
+
+  function speakCurrentQuestion() {
+    playTone('click');
+    if (questions[currentIdx]) {
+      speakText(questions[currentIdx].prompt);
+    }
+  }
+
+  function toggleBopomofoFromCheckbox(checked) {
+    showBopomofo = checked;
+    document.body.classList.toggle('hide-bopomofo', !showBopomofo);
+  }
+
+  function toggleBopomofo() {
+    playTone('click');
+    showBopomofo = !showBopomofo;
+    document.getElementById('bopomofoDefault').checked = showBopomofo;
+    document.body.classList.toggle('hide-bopomofo', !showBopomofo);
+  }
+
+  let audioCtx = null;
+  function playTone(type) {
+    try {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (!audioCtx) return;
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      const now = audioCtx.currentTime;
+
+      if (type === 'click') {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(540, now);
+        gain.gain.setValueAtTime(0.14, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.07);
+        osc.start(now);
+        osc.stop(now + 0.07);
+      } else if (type === 'tick') {
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(720, now);
+        gain.gain.setValueAtTime(0.12, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.05);
+        osc.start(now);
+        osc.stop(now + 0.05);
+      } else if (type === 'correct') {
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(587.33, now);
+        osc.frequency.setValueAtTime(880, now + 0.1);
+        gain.gain.setValueAtTime(0.25, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+        osc.start(now);
+        osc.stop(now + 0.3);
+      } else if (type === 'wrong') {
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(220, now);
+        osc.frequency.linearRampToValueAtTime(160, now + 0.25);
+        gain.gain.setValueAtTime(0.2, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+        osc.start(now);
+        osc.stop(now + 0.25);
+      } else if (type === 'win') {
+        const notes = [523.25, 659.25, 783.99, 1046.50];
+        notes.forEach((freq, idx) => {
+          const o = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          o.connect(g);
+          g.connect(audioCtx.destination);
+          o.type = 'triangle';
+          o.frequency.setValueAtTime(freq, now + idx * 0.12);
+          g.gain.setValueAtTime(0.22, now + idx * 0.12);
+          g.gain.exponentialRampToValueAtTime(0.01, now + idx * 0.12 + 0.25);
+          o.start(now + idx * 0.12);
+          o.stop(now + idx * 0.12 + 0.25);
+        });
+      }
+    } catch (e) {}
+  }
+
+  function initApp() {
+    initSeatGrid();
+    loadLocalRecords();
+    initCloudFromUrlOrStorage();
+    renderLeaderboard();
+    renderTeacherLiveView();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initApp);
+  } else {
+    initApp();
+  }
+
+  function initSeatGrid() {
+    const grid = document.getElementById('seatGrid');
+    grid.innerHTML = '';
+    for (let i = 1; i <= 35; i++) {
+      const btn = document.createElement('button');
+      btn.className = 'seat-btn';
+      btn.textContent = i;
+      btn.dataset.seat = String(i);
+      btn.onclick = function() { selectSeat(String(i)); };
+      grid.appendChild(btn);
+    }
+  }
+
+  function selectSeat(seatStr) {
+    playTone('click');
+    selectedSeat = seatStr;
+    document.getElementById('manualSeatInput').value = seatStr;
+    document.getElementById('selectedSeatLabel').textContent = '已選取：' + seatStr + ' 號';
+    document.querySelectorAll('.seat-btn').forEach(function(b) {
+      b.classList.toggle('selected', b.dataset.seat === seatStr);
+    });
+  }
+
+  function onManualSeatInput(val) {
+    const num = parseInt(val, 10);
+    if (num >= 1 && num <= 50) {
+      selectedSeat = String(num);
+      document.getElementById('selectedSeatLabel').textContent = '已選取：' + selectedSeat + ' 號';
+      document.querySelectorAll('.seat-btn').forEach(function(b) {
+        b.classList.toggle('selected', b.dataset.seat === selectedSeat);
+      });
+    } else {
+      selectedSeat = '';
+      document.getElementById('selectedSeatLabel').textContent = '尚未選擇';
+    }
+  }
+
+  function selectMode(mode, el) {
+    playTone('click');
+    gameMode = mode;
+    document.querySelectorAll('.mode-pill').forEach(function(p) { p.classList.remove('active'); });
+    el.classList.add('active');
+  }
+
+  function safeStorageGet(key) {
+    try { return localStorage.getItem(key); } catch (e) { return null; }
+  }
+
+  function safeStorageSet(key, val) {
+    try { localStorage.setItem(key, val); } catch (e) {}
+  }
+
+  function initCloudFromUrlOrStorage() {
+    const params = new URLSearchParams(window.location.search);
+    const urlApi = params.get('api');
+    const savedApi = safeStorageGet('clock_u9_cloud_api');
+
+    if (urlApi && urlApi.indexOf('https://script.google.com/') === 0) {
+      cloudApiUrl = urlApi;
+      safeStorageSet('clock_u9_cloud_api', cloudApiUrl);
+    } else if (savedApi) {
+      cloudApiUrl = savedApi;
+    }
+
+    if (window.location.protocol.indexOf('http') === 0) {
+      document.getElementById('publicGameUrlInput').value = window.location.href.split('?')[0];
+    }
+
+    updateCloudUI();
+    if (cloudApiUrl) {
+      fetchCloudData(false);
+      startPolling();
+    }
+  }
+
+  function updateCloudUI() {
+    const pill = document.getElementById('cloudStatusPill');
+    const qrSec = document.getElementById('qrSection');
+    if (cloudApiUrl) {
+      pill.classList.add('connected');
+      pill.textContent = '🟢 雲端即時連線中 (全班同步)';
+      document.getElementById('apiUrlInput').value = cloudApiUrl;
+      generateShareQR();
+      qrSec.style.display = 'block';
+    } else {
+      pill.classList.remove('connected');
+      pill.textContent = '⚪ 單機模式 (點此設定雲端)';
+      qrSec.style.display = 'none';
+    }
+  }
+
+  function openCloudModal() {
+    playTone('click');
+    updateCloudUI();
+    document.getElementById('cloudModal').classList.add('show');
+  }
+
+  function closeCloudModal() {
+    document.getElementById('cloudModal').classList.remove('show');
+  }
+
+  function copyAppsScript() {
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(APPS_SCRIPT_TEMPLATE).then(function() {
+        document.getElementById('copySuccessTip').textContent = '✅ 已複製程式碼！';
+        setTimeout(function() { document.getElementById('copySuccessTip').textContent = ''; }, 3000);
+      });
+    }
+  }
+
+  async function saveCloudUrl() {
+    const val = document.getElementById('apiUrlInput').value.trim();
+    const testBox = document.getElementById('connectionTestResult');
+    if (val.indexOf('https://script.google.com/') !== 0 || val.slice(-5) !== '/exec') {
+      testBox.style.color = '#D32F2F';
+      testBox.textContent = '❌ 網址格式不正確，請確認是以 https://script.google.com/ 開頭、/exec 結尾！';
+      return;
+    }
+
+    testBox.style.color = '#1976D2';
+    testBox.textContent = '⏳ 正在測試與 Google 試算表的連線...';
+
+    try {
+      const res = await fetch(val + '?t=' + Date.now());
+      const data = await res.json();
+      if (Array.isArray(data)) {
+        cloudApiUrl = val;
+        safeStorageSet('clock_u9_cloud_api', cloudApiUrl);
+        classRecords = data;
+        updateCloudUI();
+        updateSeatDoneBadges();
+        renderLeaderboard();
+        renderTeacherLiveView();
+        startPolling();
+        testBox.style.color = '#2E7D32';
+        testBox.textContent = '✅ 連線成功！目前已同步到 ' + data.length + ' 筆班級資料。';
+      } else {
+        throw new Error('bad format');
+      }
+    } catch (err) {
+      testBox.style.color = '#D32F2F';
+      testBox.textContent = '❌ 連線失敗！請檢查 Apps Script 部署時「誰可以存取」是否設為「所有人」。';
+    }
+  }
+
+  function disconnectCloud() {
+    cloudApiUrl = '';
+    try { localStorage.removeItem('clock_u9_cloud_api'); } catch (e) {}
+    if (pollInterval) clearInterval(pollInterval);
+    document.getElementById('connectionTestResult').textContent = '';
+    updateCloudUI();
+  }
+
+  function generateShareQR() {
+    const customBase = document.getElementById('publicGameUrlInput').value.trim();
+    const fallbackBase = window.location.href.split('?')[0];
+    const baseUrl = customBase || fallbackBase;
+    currentShareUrl = baseUrl + '?api=' + encodeURIComponent(cloudApiUrl);
+
+    document.getElementById('shareUrlBox').textContent = currentShareUrl;
+
+    const qrDisplay = document.getElementById('qrcodeDisplay');
+    qrDisplay.innerHTML = '<img src="https://quickchart.io/qr?size=210&text=' + encodeURIComponent(currentShareUrl) + '" alt="QR Code" style="width:210px;height:210px;border-radius:12px;border:4px solid #FFF;box-shadow:0 4px 10px rgba(0,0,0,0.1);">';
+
+    const isLocalFile = currentShareUrl.indexOf('file://') === 0 || currentShareUrl.indexOf('about:') === 0;
+    document.getElementById('localFileWarn').style.display = isLocalFile ? 'block' : 'none';
+  }
+
+  function copyShareUrl() {
+    if (!currentShareUrl) return;
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(currentShareUrl).then(function() {
+        alert('已複製全班連線網址！可直接貼到班級群組或 Classroom。');
+      });
+    }
+  }
+
+  function startPolling() {
+    if (pollInterval) clearInterval(pollInterval);
+    pollInterval = setInterval(function() {
+      fetchCloudData(false);
+    }, 5000);
+  }
+
+  async function fetchCloudData(showAlert) {
+    if (!cloudApiUrl) return;
+    try {
+      const res = await fetch(cloudApiUrl + '?t=' + Date.now());
+      const data = await res.json();
+      if (Array.isArray(data)) {
+        classRecords = data;
+        updateSeatDoneBadges();
+        renderLeaderboard();
+        renderTeacherLiveView();
+        if (showAlert) {
+          document.getElementById('teacherSyncHint').textContent = '已同步最新資料（' + new Date().toLocaleTimeString() + '）';
+        }
+      }
+    } catch (err) {}
+  }
+
+  async function pushProgressToCloud(status) {
+    if (!cloudApiUrl || !selectedSeat) return;
+    const name = document.getElementById('studentNameInput').value.trim() || (selectedSeat + '號同學');
+    const payload = {
+      seat: selectedSeat,
+      name: name,
+      score: score,
+      time: elapsedSeconds,
+      progress: currentIdx,
+      status: status
+    };
+    try {
+      const formBody = new URLSearchParams();
+      formBody.append('data', JSON.stringify(payload));
+      await fetch(cloudApiUrl, {
+        method: 'POST',
+        mode: 'no-cors',
+        body: formBody
+      });
+    } catch (e) {}
+  }
+
+  function startGame() {
+    if (!selectedSeat) {
+      alert('請先點選或輸入你的座號喔！');
+      return;
+    }
+    playTone('click');
+    autoTts = document.getElementById('autoTtsDefault').checked;
+    showBopomofo = document.getElementById('bopomofoDefault').checked;
+    document.body.classList.toggle('hide-bopomofo', !showBopomofo);
+
+    questions = generateClockQuestions(gameMode);
+    currentIdx = 0;
+    score = 10;
+    wrongList = [];
+    elapsedSeconds = 0;
+    isAnsweringLocked = false;
+
+    const name = document.getElementById('studentNameInput').value.trim();
+    document.getElementById('playerBadge').textContent = '🧑‍🎓 ' + selectedSeat + ' 號 ' + name;
+    document.getElementById('scoreBadge').textContent = '⭐ ' + score + ' 分';
+    document.getElementById('timerBadge').textContent = '⏱️ 00:00';
+
+    if (timerInterval) clearInterval(timerInterval);
+    startTime = Date.now();
+    timerInterval = setInterval(function() {
+      elapsedSeconds = Math.floor((Date.now() - startTime) / 1000);
+      const mins = String(Math.floor(elapsedSeconds / 60)).padStart(2, '0');
+      const secs = String(elapsedSeconds % 60).padStart(2, '0');
+      document.getElementById('timerBadge').textContent = '⏱️ ' + mins + ':' + secs;
+    }, 500);
+
+    showScreen('gameScreen');
+    renderQuestion();
+    pushProgressToCloud('playing');
+  }
+
+  function renderQuestion() {
+    const q = questions[currentIdx];
+    isAnsweringLocked = false;
+
+    document.getElementById('qCounter').textContent = '第 ' + (currentIdx + 1) + ' / ' + TOTAL_QUESTIONS + ' 題';
+    document.getElementById('progressBar').style.width = ((currentIdx / TOTAL_QUESTIONS) * 100) + '%';
+    document.getElementById('qTypeBadge').textContent = q.badge;
+    document.getElementById('promptText').innerHTML = toRuby(q.prompt);
+    document.getElementById('feedbackToast').innerHTML = '';
+
+    const stage = document.getElementById('stageArea');
+    stage.innerHTML = '';
+
+    if (q.type === 'duration') {
+      renderDurationStage(q, stage);
+    } else if (q.type === 'eventOrder') {
+      renderOrderStage(q, stage, false);
+    } else if (q.type === 'readClock') {
+      renderReadClockStage(q, stage);
+    } else if (q.type === 'setClock') {
+      renderSetClockStage(q, stage);
+    } else if (q.type === 'conceptChoice') {
+      renderConceptChoiceStage(q, stage);
+    } else if (q.type === 'scheduleOrder') {
+      renderOrderStage(q, stage, true);
+    }
+
+    if (autoTts) {
+      setTimeout(function() { speakText(q.prompt); }, 250);
+    }
+  }
+
+  /* 題型 0：鐘面結構與整點/半點觀念選擇題 */
+  function renderConceptChoiceStage(q, stage) {
+    const item = q.data;
+    const opts = item.choices.slice().sort(function() { return Math.random() - 0.5; });
+    const grid = document.createElement('div');
+    grid.className = 'choices-grid';
+
+    opts.forEach(function(optLabel) {
+      const btn = document.createElement('button');
+      btn.className = 'choice-btn';
+      btn.innerHTML = toRuby(optLabel);
+      btn.onclick = function() {
+        if (isAnsweringLocked) return;
+        isAnsweringLocked = true;
+        const isRight = (optLabel === item.ans);
+        if (isRight) {
+          btn.classList.add('correct-pop');
+        } else {
+          btn.classList.add('wrong-shake');
+        }
+        handleQuestionResult(
+          isRight,
+          '🎉 答對了！就是「' + item.ans + '」！',
+          '💡 ' + item.hint,
+          q.prompt,
+          item.ans,
+          optLabel
+        );
+      };
+      grid.appendChild(btn);
+    });
+    stage.appendChild(grid);
+  }
+
+  /* 題型 1：時間長短比較 */
+  function renderDurationStage(q, stage) {
+    const item = q.data;
+    const grid = document.createElement('div');
+    grid.className = 'compare-cards';
+
+    ['a', 'b'].forEach(function(key) {
+      const btn = document.createElement('button');
+      btn.className = 'event-card-btn';
+      btn.innerHTML = `
+        <span class="event-emoji">${item[key].emoji}</span>
+        <span class="event-label">${toRuby(item[key].text)}</span>
+      `;
+      btn.onclick = function() {
+        if (isAnsweringLocked) return;
+        isAnsweringLocked = true;
+        const isRight = (key === item.ans);
+        const rightText = item[item.ans].text;
+        handleQuestionResult(
+          isRight,
+          '🎉 答對了！「' + rightText + '」花的時間比較' + (item.askLong ? '長' : '短') + '！',
+          '💡 應該是「' + rightText + '」花的時間比較' + (item.askLong ? '長' : '短') + '喔！',
+          q.prompt,
+          rightText,
+          item[key].text
+        );
+      };
+      grid.appendChild(btn);
+    });
+    stage.appendChild(grid);
+  }
+
+  /* 題型 2 & 5：事件先後順序（純事件 / 附鐘面時刻事件） */
+  function renderOrderStage(q, stage, withClock) {
+    const rawList = withClock ? q.data.items : q.data.events;
+    const rawEvents = rawList.map(function(ev, idx) {
+      return Object.assign({}, ev, { correctOrder: idx });
+    });
+    currentOrderCards = rawEvents.slice().sort(function() { return Math.random() - 0.5; });
+    selectedOrderSlots = [null, null, null];
+
+    const slotsWrap = document.createElement('div');
+    slotsWrap.className = 'order-slots';
+    const slotTitles = ['1️⃣ 先（最早）', '2️⃣ 接著', '3️⃣ 最後（最晚）'];
+
+    for (let s = 0; s < 3; s++) {
+      const slot = document.createElement('div');
+      slot.className = 'order-slot';
+      slot.id = 'orderSlot_' + s;
+      slot.innerHTML = `<div class="slot-header">${toRuby(slotTitles[s])}</div><div class="slot-body" style="color:#90A4AE;font-weight:700;font-size:0.95rem;">點下方圖卡放入</div>`;
+      slot.onclick = function() {
+        if (isAnsweringLocked) return;
+        if (selectedOrderSlots[s] !== null) {
+          playTone('click');
+          selectedOrderSlots[s] = null;
+          refreshOrderUI(withClock);
+        }
+      };
+      slotsWrap.appendChild(slot);
+    }
+
+    const poolWrap = document.createElement('div');
+    poolWrap.className = 'order-pool';
+    poolWrap.id = 'orderPoolWrap';
+
+    const submitBtn = document.createElement('button');
+    submitBtn.className = 'confirm-action-btn';
+    submitBtn.innerHTML = toRuby('✅ 排好了，送出答案！');
+    submitBtn.onclick = function() {
+      if (isAnsweringLocked) return;
+      if (selectedOrderSlots.includes(null)) {
+        playTone('wrong');
+        document.getElementById('feedbackToast').style.color = '#D32F2F';
+        document.getElementById('feedbackToast').innerHTML = toRuby('💡 還有格子沒放圖卡喔，請把 3 張圖卡都排進去！');
+        return;
+      }
+      isAnsweringLocked = true;
+      const isRight = selectedOrderSlots.every(function(cardIdx, slotPos) {
+        return currentOrderCards[cardIdx].correctOrder === slotPos;
+      });
+      const ansDesc = rawList.map(function(e) {
+        return (withClock ? formatTimeText(e.hour, e.half) + ' ' : '') + e.text;
+      }).join(' → ');
+      const userDesc = selectedOrderSlots.map(function(ci) {
+        const e = currentOrderCards[ci];
+        return (withClock ? formatTimeText(e.hour, e.half) + ' ' : '') + e.text;
+      }).join(' → ');
+
+      handleQuestionResult(
+        isRight,
+        '🎉 太棒了！時間順序完全正確：' + ansDesc,
+        '💡 正確順序是：' + ansDesc,
+        q.prompt,
+        ansDesc,
+        userDesc
+      );
+    };
+
+    stage.appendChild(slotsWrap);
+    stage.appendChild(poolWrap);
+    stage.appendChild(submitBtn);
+    refreshOrderUI(withClock);
+  }
+
+  function refreshOrderUI(withClock) {
+    const slotTitles = ['1️⃣ 先（最早）', '2️⃣ 接著', '3️⃣ 最後（最晚）'];
+    for (let s = 0; s < 3; s++) {
+      const slot = document.getElementById('orderSlot_' + s);
+      const cardIdx = selectedOrderSlots[s];
+      if (cardIdx === null) {
+        slot.classList.remove('filled');
+        slot.innerHTML = `<div class="slot-header">${toRuby(slotTitles[s])}</div><div class="slot-body" style="color:#90A4AE;font-weight:700;font-size:0.95rem;">點下方圖卡放入</div>`;
+      } else {
+        const card = currentOrderCards[cardIdx];
+        slot.classList.add('filled');
+        slot.innerHTML = `
+          <div class="slot-header">${toRuby(slotTitles[s])}</div>
+          ${withClock ? buildClockSvg(card.hour, card.half, { mini: true }) : `<div style="font-size:2.3rem;">${card.emoji}</div>`}
+          <div style="font-weight:900;font-size:1.15rem;line-height:2.0;">${toRuby(card.text)}</div>
+          <div style="font-size:0.75rem;color:#1565C0;font-family:'PingFang TC','Microsoft JhengHei',sans-serif;">(點此可拿回)</div>
+        `;
+      }
+    }
+
+    const poolWrap = document.getElementById('orderPoolWrap');
+    poolWrap.innerHTML = '';
+    currentOrderCards.forEach(function(card, idx) {
+      const isUsed = selectedOrderSlots.includes(idx);
+      const el = document.createElement('div');
+      el.className = 'pool-card' + (isUsed ? ' used' : '');
+      el.innerHTML = `
+        ${withClock ? buildClockSvg(card.hour, card.half, { mini: true }) : `<div style="font-size:2.6rem;">${card.emoji}</div>`}
+        <div style="font-weight:900;font-size:1.2rem;line-height:2.0;">${toRuby(card.text)}</div>
+      `;
+      el.onclick = function() {
+        if (isAnsweringLocked || isUsed) return;
+        const emptySlot = selectedOrderSlots.indexOf(null);
+        if (emptySlot !== -1) {
+          playTone('click');
+          selectedOrderSlots[emptySlot] = idx;
+          refreshOrderUI(withClock);
+        }
+      };
+      poolWrap.appendChild(el);
+    });
+  }
+
+  /* 題型 3：看鐘報讀幾點鐘 / 幾點半 */
+  function renderReadClockStage(q, stage) {
+    const legend = document.createElement('div');
+    legend.className = 'legend-bar';
+    legend.innerHTML = `
+      <span class="legend-item"><span class="dot-hour"></span>${toRuby('紅色短針：看幾點')}</span>
+      <span class="legend-item"><span class="dot-min"></span>${toRuby('藍色長針：指12是整點、指6是半點')}</span>
+    `;
+
+    const clockWrap = document.createElement('div');
+    clockWrap.className = 'clock-stage';
+    clockWrap.innerHTML = buildClockSvg(q.hour, q.half, { highlightSector: false });
+
+    const correctLabel = formatTimeText(q.hour, q.half);
+    const nextH = (q.hour % 12) + 1;
+    const prevH = q.hour === 1 ? 12 : q.hour - 1;
+    const candidates = [
+      correctLabel,
+      formatTimeText(q.hour, !q.half),
+      formatTimeText(nextH, q.half),
+      formatTimeText(prevH, !q.half)
+    ];
+    const uniqueOpts = Array.from(new Set(candidates)).slice(0, 4).sort(function() { return Math.random() - 0.5; });
+
+    const grid = document.createElement('div');
+    grid.className = 'choices-grid';
+
+    uniqueOpts.forEach(function(optLabel) {
+      const btn = document.createElement('button');
+      btn.className = 'choice-btn';
+      btn.innerHTML = toRuby(optLabel);
+      btn.onclick = function() {
+        if (isAnsweringLocked) return;
+        isAnsweringLocked = true;
+        const isRight = (optLabel === correctLabel);
+        if (isRight) {
+          btn.classList.add('correct-pop');
+        } else {
+          btn.classList.add('wrong-shake');
+          clockWrap.innerHTML = buildClockSvg(q.hour, q.half, { highlightSector: true });
+        }
+        const hintMsg = q.half
+          ? '💡 藍色長針指在 6，紅色短針走過 ' + q.hour + '、還沒到 ' + nextH + '，所以是「' + correctLabel + '」喔！'
+          : '💡 藍色長針指在 12，紅色短針指在 ' + q.hour + '，所以是「' + correctLabel + '」喔！';
+
+        handleQuestionResult(
+          isRight,
+          '🎉 答對了！現在是「' + correctLabel + '」！',
+          hintMsg,
+          q.prompt,
+          correctLabel,
+          optLabel
+        );
+      };
+      grid.appendChild(btn);
+    });
+
+    stage.appendChild(legend);
+    stage.appendChild(clockWrap);
+    stage.appendChild(grid);
+  }
+
+  /* 題型 4：動手撥時鐘（支援觸控/滑鼠拖曳與按鈕微調） */
+  function renderSetClockStage(q, stage) {
+    dialTotalHalfHours = q.targetHour === 12 ? 6 : 24;
+
+    const legend = document.createElement('div');
+    legend.className = 'legend-bar';
+    legend.innerHTML = `
+      <span class="legend-item"><span class="dot-hour"></span>${toRuby('紅色短針')}</span>
+      <span class="legend-item"><span class="dot-min"></span>${toRuby('藍色長針')}</span>
+    `;
+
+    const clockWrap = document.createElement('div');
+    clockWrap.className = 'clock-stage';
+    const clockContainer = document.createElement('div');
+    clockContainer.id = 'interactiveClockMount';
+
+    const btnRow = document.createElement('div');
+    btnRow.className = 'dial-controls';
+    btnRow.innerHTML = `
+      <button class="dial-btn" id="btnPrevHalf">⏪ ${toRuby('往回半小時')}</button>
+      <button class="dial-btn" id="btnNextHalf">⏩ ${toRuby('往前半小時')}</button>
+    `;
+
+    const confirmBtn = document.createElement('button');
+    confirmBtn.className = 'confirm-action-btn';
+    confirmBtn.innerHTML = toRuby('✅ 撥好了，確定送出！');
+
+    clockWrap.appendChild(clockContainer);
+    clockWrap.appendChild(btnRow);
+    stage.appendChild(legend);
+    stage.appendChild(clockWrap);
+    stage.appendChild(confirmBtn);
+
+    function getDialState() {
+      const norm = ((dialTotalHalfHours - 2) % 24 + 24) % 24 + 2;
+      const h = Math.floor(norm / 2);
+      const half = (norm % 2 === 1);
+      return { hour: h, half: half };
+    }
+
+    function updateDialSvg() {
+      const st = getDialState();
+      clockContainer.innerHTML = buildClockSvg(st.hour, st.half, { interactive: true, id: 'activeDialSvg' });
+      const svgEl = document.getElementById('activeDialSvg');
+      bindClockDrag(svgEl);
+    }
+
+    function bindClockDrag(svgEl) {
+      if (!svgEl) return;
+      let dragging = false;
+      let lastAngle = null;
+
+      function getPointerAngle(clientX, clientY) {
+        const rect = svgEl.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        let deg = Math.atan2(clientY - cy, clientX - cx) * 180 / Math.PI + 90;
+        if (deg < 0) deg += 360;
+        return deg;
+      }
+
+      function onMove(clientX, clientY) {
+        if (!dragging || isAnsweringLocked) return;
+        const curAng = getPointerAngle(clientX, clientY);
+        if (lastAngle !== null) {
+          let diff = curAng - lastAngle;
+          if (diff > 180) diff -= 360;
+          if (diff < -180) diff += 360;
+          if (Math.abs(diff) >= 45) {
+            const step = diff > 0 ? 1 : -1;
+            dialTotalHalfHours += step;
+            lastAngle = curAng;
+            playTone('tick');
+            updateDialSvg();
+          }
+        }
+      }
+
+      svgEl.addEventListener('pointerdown', function(e) {
+        if (isAnsweringLocked) return;
+        dragging = true;
+        lastAngle = getPointerAngle(e.clientX, e.clientY);
+        if (svgEl.setPointerCapture) svgEl.setPointerCapture(e.pointerId);
+      });
+      svgEl.addEventListener('pointermove', function(e) {
+        onMove(e.clientX, e.clientY);
+      });
+      svgEl.addEventListener('pointerup', function() { dragging = false; });
+      svgEl.addEventListener('pointercancel', function() { dragging = false; });
+    }
+
+    document.getElementById('btnPrevHalf').onclick = function() {
+      if (isAnsweringLocked) return;
+      dialTotalHalfHours -= 1;
+      playTone('tick');
+      updateDialSvg();
+    };
+
+    document.getElementById('btnNextHalf').onclick = function() {
+      if (isAnsweringLocked) return;
+      dialTotalHalfHours += 1;
+      playTone('tick');
+      updateDialSvg();
+    };
+
+    confirmBtn.onclick = function() {
+      if (isAnsweringLocked) return;
+      isAnsweringLocked = true;
+      const st = getDialState();
+      const isRight = (st.hour === q.targetHour && st.half === q.targetHalf);
+      const targetStr = formatTimeText(q.targetHour, q.targetHalf);
+      const userStr = formatTimeText(st.hour, st.half);
+
+      if (!isRight) {
+        clockContainer.innerHTML = buildClockSvg(q.targetHour, q.targetHalf, { highlightSector: true });
+      }
+
+      handleQuestionResult(
+        isRight,
+        '🎉 撥對了！這就是「' + targetStr + '」！',
+        '💡 你撥到「' + userStr + '」，正確的「' + targetStr + '」長這樣喔！',
+        q.prompt,
+        targetStr,
+        userStr
+      );
+    };
+
+    updateDialSvg();
+  }
+
+  /* 統一答題結果處理 */
+  function handleQuestionResult(isRight, okMsg, failMsg, promptStr, correctStr, userStr) {
+    const toast = document.getElementById('feedbackToast');
+    if (isRight) {
+      playTone('correct');
+      score += 7.5;
+      if (currentIdx === TOTAL_QUESTIONS - 1 && wrongList.length === 0) {
+        score = 100;
+      }
+      document.getElementById('scoreBadge').textContent = '⭐ ' + Math.round(score) + ' 分';
+      toast.style.color = '#2E7D32';
+      toast.innerHTML = toRuby(okMsg);
+    } else {
+      playTone('wrong');
+      toast.style.color = '#D32F2F';
+      toast.innerHTML = toRuby(failMsg);
+      wrongList.push({
+        prompt: promptStr,
+        correct: correctStr,
+        user: userStr
+      });
+    }
+
+    currentIdx++;
+    if (currentIdx % 2 === 0 && currentIdx < TOTAL_QUESTIONS) {
+      pushProgressToCloud('playing');
+    }
+
+    setTimeout(function() {
+      if (currentIdx < TOTAL_QUESTIONS) {
+        renderQuestion();
+      } else {
+        finishGame();
+      }
+    }, isRight ? 900 : 1800);
+  }
+
+  async function finishGame() {
+    clearInterval(timerInterval);
+    try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+    playTone('win');
+    document.getElementById('progressBar').style.width = '100%';
+
+    const finalScore = Math.min(100, Math.round(score));
+    const name = document.getElementById('studentNameInput').value.trim() || (selectedSeat + '號同學');
+    saveLocalRecord({
+      seat: selectedSeat,
+      name: name,
+      score: finalScore,
+      time: elapsedSeconds,
+      progress: TOTAL_QUESTIONS,
+      status: 'finished'
+    });
+
+    if (cloudApiUrl) {
+      document.getElementById('syncStatusMsg').textContent = '⏳ 正在將成績同步至全班排行榜...';
+      await pushProgressToCloud('finished');
+      setTimeout(async function() {
+        await fetchCloudData(false);
+        const sorted = getSortedFinishedRecords();
+        const myRank = sorted.findIndex(function(r) { return String(r.seat) === String(selectedSeat); }) + 1;
+        document.getElementById('finalTimeText').textContent = '花費時間：' + elapsedSeconds + ' 秒 ｜ 全班即時第 ' + (myRank || 1) + ' 名';
+        document.getElementById('syncStatusMsg').textContent = '☁️ 成績已成功同步至全班雲端排行榜！';
+      }, 1200);
+    } else {
+      document.getElementById('syncStatusMsg').textContent = '📱 已儲存於本機排行榜';
+    }
+
+    const sorted = getSortedFinishedRecords();
+    const myRank = sorted.findIndex(function(r) { return String(r.seat) === String(selectedSeat); }) + 1;
+
+    document.getElementById('resultPlayerInfo').textContent = '🧑‍🎓 ' + selectedSeat + ' 號 ' + name + ' 挑戰完成！';
+    document.getElementById('finalScoreText').textContent = finalScore + ' 分';
+    document.getElementById('finalTimeText').textContent = '花費時間：' + elapsedSeconds + ' 秒 ｜ 目前班級第 ' + (myRank || 1) + ' 名';
+
+    const wrongBox = document.getElementById('wrongBookSection');
+    const wrongContainer = document.getElementById('wrongList');
+    if (wrongList.length > 0) {
+      wrongBox.style.display = 'block';
+      wrongContainer.innerHTML = wrongList.map(function(w) {
+        return '<div class="wrong-item">🕒 ' + w.prompt + '<br><span style="color:#2E7D32;">✅ 正確答案：' + w.correct + '</span> <span style="color:#C62828;">(你選了 ' + w.user + ')</span></div>';
+      }).join('');
+    } else {
+      wrongBox.style.display = 'none';
+    }
+
+    showScreen('resultScreen');
+  }
+
+  function loadLocalRecords() {
+    try {
+      const raw = safeStorageGet('clock_u9_records');
+      if (raw) classRecords = JSON.parse(raw);
+    } catch (e) {
+      classRecords = [];
+    }
+    updateSeatDoneBadges();
+  }
+
+  function saveLocalRecord(rec) {
+    const idx = classRecords.findIndex(function(r) { return String(r.seat) === String(rec.seat); });
+    if (idx >= 0) {
+      const old = classRecords[idx];
+      if (old.status === 'finished') {
+        const isBetter = rec.score > old.score || (rec.score === old.score && rec.time < old.time);
+        if (isBetter) classRecords[idx] = rec;
+      } else {
+        classRecords[idx] = rec;
+      }
+    } else {
+      classRecords.push(rec);
+    }
+    safeStorageSet('clock_u9_records', JSON.stringify(classRecords));
+    updateSeatDoneBadges();
+  }
+
+  function updateSeatDoneBadges() {
+    const finishedSeats = new Set(classRecords.filter(function(r) { return r.status === 'finished'; }).map(function(r) { return String(r.seat); }));
+    document.querySelectorAll('.seat-btn').forEach(function(btn) {
+      btn.classList.toggle('done', finishedSeats.has(btn.dataset.seat));
+    });
+  }
+
+  function getSortedFinishedRecords() {
+    return classRecords
+      .filter(function(r) { return r.status === 'finished'; })
+      .sort(function(a, b) {
+        if (b.score !== a.score) return b.score - a.score;
+        return a.time - b.time;
+      });
+  }
+
+  function renderLeaderboard() {
+    const sorted = getSortedFinishedRecords();
+    const podium = document.getElementById('podiumBox');
+    const tbody = document.getElementById('rankTableBody');
+
+    if (sorted.length === 0) {
+      podium.innerHTML = '<div style="color:#888; padding:30px 0; font-weight:700;">目前還沒有完賽紀錄，快來搶下第一名吧！</div>';
+      tbody.innerHTML = '';
+      return;
+    }
+
+    const top3 = [sorted[0], sorted[1], sorted[2]];
+    const medals = ['🥇 第1名', '🥈 第2名', '🥉 第3名'];
+    podium.innerHTML = top3.map(function(item, idx) {
+      if (!item) return '';
+      return '<div class="podium-item podium-' + (idx + 1) + '">' +
+        '<div style="font-size:1.1rem;">' + medals[idx] + '</div>' +
+        '<div style="font-size:1.25rem; margin:4px 0;">' + item.seat + ' 號</div>' +
+        '<div style="font-size:0.85rem; color:#444;">' + (item.name || '') + '</div>' +
+        '<div style="font-size:1.1rem; color:#BF360C; margin-top:4px;">' + item.score + '分 (' + item.time + 's)</div>' +
+      '</div>';
+    }).join('');
+
+    tbody.innerHTML = sorted.map(function(r, i) {
+      return '<tr>' +
+        '<td>' + (i + 1) + '</td>' +
+        '<td><strong>' + r.seat + ' 號</strong></td>' +
+        '<td>' + (r.name || '-') + '</td>' +
+        '<td style="color:#2E7D32;">' + r.score + ' 分</td>' +
+        '<td>' + r.time + ' 秒</td>' +
+      '</tr>';
+    }).join('');
+  }
+
+  function renderTeacherLiveView() {
+    const grid = document.getElementById('liveGrid');
+    const summary = document.getElementById('liveStatsSummary');
+    const sortedBySeat = classRecords.slice().sort(function(a, b) { return Number(a.seat) - Number(b.seat); });
+
+    const finishedCount = sortedBySeat.filter(function(r) { return r.status === 'finished'; }).length;
+    summary.textContent = '目前連線人數：' + sortedBySeat.length + ' 人 ｜ 已完賽：' + finishedCount + ' 人';
+
+    if (sortedBySeat.length === 0) {
+      grid.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:30px; color:#888; font-weight:700;">等待學生掃描 QR Code 並輸入座號開始作答...</div>';
+      return;
+    }
+
+    grid.innerHTML = sortedBySeat.map(function(r) {
+      const isDone = r.status === 'finished';
+      return '<div class="live-card ' + (isDone ? 'finished' : 'playing') + '">' +
+        '<div style="font-size:1.2rem; font-weight:900;">' + r.seat + ' 號</div>' +
+        '<div style="font-size:0.85rem; color:#555; margin-bottom:4px;">' + (r.name || '') + '</div>' +
+        '<div style="font-weight:900; color:' + (isDone ? '#2E7D32' : '#1565C0') + ';">' +
+          (isDone ? ('✅ ' + r.score + '分 (' + r.time + 's)') : ('✏️ 第 ' + r.progress + '/' + TOTAL_QUESTIONS + ' 題')) +
+        '</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  function handleClearRecords() {
+    const btn = document.getElementById('clearRankBtn');
+    if (!clearConfirmState) {
+      clearConfirmState = true;
+      btn.textContent = '⚠️ 確定清空？再按一次';
+      setTimeout(function() {
+        clearConfirmState = false;
+        btn.textContent = '🗑️ 清空紀錄';
+      }, 3500);
+      return;
+    }
+    clearConfirmState = false;
+    btn.textContent = '🗑️ 清空紀錄';
+    classRecords = [];
+    try { localStorage.removeItem('clock_u9_records'); } catch (e) {}
+    updateSeatDoneBadges();
+    renderLeaderboard();
+    renderTeacherLiveView();
+
+    if (cloudApiUrl) {
+      fetch(cloudApiUrl + '?action=clear&t=' + Date.now()).catch(function() {});
+    }
+  }
+
+  function exportCSV() {
+    const sorted = getSortedFinishedRecords();
+    if (sorted.length === 0) {
+      alert('目前沒有成績可以匯出喔！');
+      return;
+    }
+    let csv = '\uFEFF名次,座號,姓名,最高分,完成秒數\n';
+    sorted.forEach(function(r, idx) {
+      csv += (idx + 1) + ',' + r.seat + ',' + (r.name || '') + ',' + r.score + ',' + r.time + '\n';
+    });
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = '一年級南一第九單元讀鐘錶成績單_' + new Date().toISOString().slice(0,10) + '.csv';
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function showScreen(screenId) {
+    playTone('click');
+    try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+    document.querySelectorAll('.screen').forEach(function(s) { s.classList.remove('active'); });
+    document.getElementById(screenId).classList.add('active');
+    if (screenId === 'rankScreen') renderLeaderboard();
+    if (screenId === 'teacherScreen') renderTeacherLiveView();
+  }
+</script>
+</body>
+</html>
